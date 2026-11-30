@@ -1,0 +1,21 @@
+# Intermediate rate refresh working files
+batch_results/
+refresh_rates.txt
+refresh_coupons.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
