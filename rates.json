@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T10:56:29.604187Z",
+ "generated_at": "2026-12-04T14:57:27.073561Z",
  "featured": [
   "eBay",
   "PetSmart",
@@ -190,17 +190,9 @@
     "base": 2.0,
     "note": ""
    },
-   "topcash": {
-    "base": 2.02,
-    "note": ""
-   },
    "befrugal": {
-    "base": 6.0,
+    "base": 7.0,
     "note": ""
-   },
-   "gocashback": {
-    "base": 0.8,
-    "note": "Up to 0.8% — varies by category or new customers"
    },
    "goodshop": {
     "base": 2.0,
@@ -240,8 +232,8 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 1.0,
-    "note": "Up to 1% — varies by category or new customers"
+    "base": 2.5,
+    "note": "Up to 2.5% — varies by category or new customers"
    }
   },
   "Ace Hardware": {
@@ -309,12 +301,48 @@
   },
   "Adidas": {
    "rakuten": {
-    "base": 2.0,
+    "base": 4.0,
+    "note": "Up to 4% — varies by category or new customers"
+   },
+   "befrugal": {
+    "base": 4.0,
     "note": ""
    },
-   "topcash": {
-    "base": 2.0,
+   "gocashback": {
+    "base": 1.0,
+    "note": "Up to 1% — varies by category or new customers"
+   },
+   "goodshop": {
+    "base": 1.0,
     "note": ""
+   },
+   "rebatesme": {
+    "base": 5.0,
+    "note": "Up to 5% — varies by category or new customers"
+   },
+   "pricecom": {
+    "base": 1.0,
+    "note": ""
+   },
+   "delta": {
+    "base": 3.9,
+    "note": "3 miles/$1, valued ~1.3¢ each"
+   },
+   "american": {
+    "base": 5.25,
+    "note": "3.5 miles/$1, valued ~1.5¢ each"
+   },
+   "united": {
+    "base": 3.9,
+    "note": "3 miles/$1, valued ~1.3¢ each"
+   },
+   "southwest": {
+    "base": 3.9,
+    "note": "3 points/$1, valued ~1.3¢ each"
+   },
+   "alaska": {
+    "base": 6.0,
+    "note": "4 miles/$1, valued ~1.5¢ each"
    },
    "fetch": {
     "base": 0,
@@ -719,8 +747,8 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 1.0,
-    "note": ""
+    "base": 1.5,
+    "note": "Up to 1.5% — varies by category or new customers"
    }
   },
   "Bass Pro Shops": {
@@ -959,13 +987,9 @@
     "base": 2.0,
     "note": ""
    },
-   "topcash": {
-    "base": 4.0,
-    "note": ""
-   },
    "befrugal": {
-    "base": 7.0,
-    "note": ""
+    "base": 13.0,
+    "note": "Often a new-customer or limited-time rate"
    },
    "gocashback": {
     "base": 4.0,
@@ -978,6 +1002,10 @@
    "rebatesme": {
     "base": 3.0,
     "note": "Up to 3% — varies by category or new customers"
+   },
+   "pricecom": {
+    "base": 1.5,
+    "note": ""
    },
    "extrabux": {
     "base": 2.0,
@@ -1009,7 +1037,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 1.0,
+    "base": 2.0,
     "note": ""
    }
   },
@@ -1269,10 +1297,6 @@
     "base": 2.0,
     "note": ""
    },
-   "topcash": {
-    "base": 4.04,
-    "note": ""
-   },
    "befrugal": {
     "base": 7.0,
     "note": ""
@@ -1290,7 +1314,7 @@
     "note": ""
    },
    "pricecom": {
-    "base": 4.2,
+    "base": 3.0,
     "note": ""
    },
    "fetch": {
@@ -1585,17 +1609,13 @@
     "base": 2.0,
     "note": ""
    },
-   "topcash": {
-    "base": 4.0,
-    "note": ""
-   },
    "befrugal": {
-    "base": 9.0,
+    "base": 6.0,
     "note": ""
    },
    "gocashback": {
-    "base": 3.2,
-    "note": "Up to 3.2% — varies by category or new customers"
+    "base": 4.0,
+    "note": "Up to 4% — varies by category or new customers"
    },
    "goodshop": {
     "base": 1.0,
@@ -1606,7 +1626,7 @@
     "note": ""
    },
    "pricecom": {
-    "base": 4.0,
+    "base": 5.0,
     "note": ""
    },
    "extrabux": {
@@ -2036,11 +2056,7 @@
   },
   "Dyson": {
    "rakuten": {
-    "base": 10.0,
-    "note": ""
-   },
-   "topcash": {
-    "base": 2.0,
+    "base": 1.0,
     "note": ""
    },
    "befrugal": {
@@ -2068,24 +2084,24 @@
     "note": ""
    },
    "delta": {
-    "base": 1.3,
-    "note": "1 mile/$1, valued ~1.3¢ each"
+    "base": 2.6,
+    "note": "2 miles/$1, valued ~1.3¢ each"
    },
    "american": {
-    "base": 1.5,
-    "note": "1 mile/$1, valued ~1.5¢ each"
+    "base": 3.0,
+    "note": "2 miles/$1, valued ~1.5¢ each"
    },
    "united": {
-    "base": 1.3,
-    "note": "1 mile/$1, valued ~1.3¢ each"
+    "base": 2.6,
+    "note": "2 miles/$1, valued ~1.3¢ each"
    },
    "southwest": {
-    "base": 1.3,
-    "note": "1 point/$1, valued ~1.3¢ each"
+    "base": 2.6,
+    "note": "2 points/$1, valued ~1.3¢ each"
    },
    "alaska": {
-    "base": 1.5,
-    "note": "1 mile/$1, valued ~1.5¢ each"
+    "base": 3.0,
+    "note": "2 miles/$1, valued ~1.5¢ each"
    },
    "fetch": {
     "base": 0,
@@ -2093,7 +2109,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 2.0,
+    "base": 4.0,
     "note": ""
    }
   },
@@ -4333,10 +4349,6 @@
     "base": 2.0,
     "note": ""
    },
-   "topcash": {
-    "base": 1.01,
-    "note": ""
-   },
    "befrugal": {
     "base": 8.0,
     "note": ""
@@ -5415,8 +5427,12 @@
   },
   "Staples": {
    "rakuten": {
-    "base": 10.0,
-    "note": "Up to 10% — varies by category or new customers"
+    "base": 4.0,
+    "note": "Up to 4% — varies by category or new customers"
+   },
+   "topcash": {
+    "base": 4.0,
+    "note": ""
    },
    "befrugal": {
     "base": 9.0,
@@ -5439,24 +5455,24 @@
     "note": ""
    },
    "delta": {
-    "base": 2.6,
-    "note": "2 miles/$1, valued ~1.3¢ each"
+    "base": 1.3,
+    "note": "1 mile/$1, valued ~1.3¢ each"
    },
    "american": {
-    "base": 3.75,
-    "note": "2.5 miles/$1, valued ~1.5¢ each"
+    "base": 2.25,
+    "note": "1.5 miles/$1, valued ~1.5¢ each"
    },
    "united": {
-    "base": 2.6,
-    "note": "2 miles/$1, valued ~1.3¢ each"
+    "base": 1.3,
+    "note": "1 mile/$1, valued ~1.3¢ each"
    },
    "southwest": {
-    "base": 2.6,
-    "note": "2 points/$1, valued ~1.3¢ each"
+    "base": 1.3,
+    "note": "1 point/$1, valued ~1.3¢ each"
    },
    "alaska": {
-    "base": 4.5,
-    "note": "3 miles/$1, valued ~1.5¢ each"
+    "base": 1.5,
+    "note": "1 mile/$1, valued ~1.5¢ each"
    },
    "fetch": {
     "base": 0,
@@ -6962,12 +6978,32 @@
     "note": ""
    },
    "pricecom": {
-    "base": 1.0,
-    "note": ""
+    "base": 15.0,
+    "note": "Often a new-customer or limited-time rate"
    },
    "extrabux": {
     "base": 6.0,
     "note": ""
+   },
+   "delta": {
+    "base": 1.3,
+    "note": "1 mile/$1, valued ~1.3¢ each"
+   },
+   "american": {
+    "base": 2.25,
+    "note": "1.5 miles/$1, valued ~1.5¢ each"
+   },
+   "united": {
+    "base": 1.3,
+    "note": "1 mile/$1, valued ~1.3¢ each"
+   },
+   "southwest": {
+    "base": 1.3,
+    "note": "1 point/$1, valued ~1.3¢ each"
+   },
+   "alaska": {
+    "base": 1.5,
+    "note": "1 mile/$1, valued ~1.5¢ each"
    },
    "fetch": {
     "base": 0,
@@ -7308,6 +7344,26 @@
    "rakuten": {
     "base": 2.0,
     "note": ""
+   },
+   "delta": {
+    "base": 2.6,
+    "note": "2 miles/$1, valued ~1.3¢ each"
+   },
+   "american": {
+    "base": 3.0,
+    "note": "2 miles/$1, valued ~1.5¢ each"
+   },
+   "united": {
+    "base": 2.6,
+    "note": "2 miles/$1, valued ~1.3¢ each"
+   },
+   "southwest": {
+    "base": 2.6,
+    "note": "2 points/$1, valued ~1.3¢ each"
+   },
+   "alaska": {
+    "base": 3.0,
+    "note": "2 miles/$1, valued ~1.5¢ each"
    },
    "fetch": {
     "base": 0,
@@ -8542,8 +8598,8 @@
   },
   "ASICS": {
    "rakuten": {
-    "base": 12.0,
-    "note": "Often a new-customer or limited-time rate"
+    "base": 3.0,
+    "note": ""
    },
    "topcash": {
     "base": 3.03,
@@ -8551,10 +8607,6 @@
    },
    "befrugal": {
     "base": 8.0,
-    "note": ""
-   },
-   "gocashback": {
-    "base": 2.4,
     "note": ""
    },
    "goodshop": {
@@ -9007,10 +9059,6 @@
   "Callaway Golf": {
    "rakuten": {
     "base": 3.0,
-    "note": ""
-   },
-   "topcash": {
-    "base": 6.06,
     "note": ""
    },
    "befrugal": {
@@ -10081,6 +10129,10 @@
     "base": 2.0,
     "note": ""
    },
+   "topcash": {
+    "base": 3.03,
+    "note": ""
+   },
    "befrugal": {
     "base": 8.0,
     "note": ""
@@ -10098,7 +10150,7 @@
     "note": "Up to 1.5% — varies by category or new customers"
    },
    "extrabux": {
-    "base": 1.0,
+    "base": 6.5,
     "note": ""
    },
    "delta": {
@@ -10786,8 +10838,8 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 3.5,
-    "note": "Up to 3.5% — varies by category or new customers"
+    "base": 2.5,
+    "note": "Up to 2.5% — varies by category or new customers"
    }
   },
   "Cavender's": {
@@ -10897,7 +10949,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 1.0,
+    "base": 2.0,
     "note": ""
    }
   },
@@ -11049,8 +11101,9 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 3.0,
-    "note": "Up to 3% — varies by category or new customers"
+    "base": 0,
+    "flat": 3.0,
+    "note": "Up to $3 back, usually on new customers or new lines"
    }
   },
   "Thrive Market": {
@@ -12133,7 +12186,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 2.5,
+    "base": 4.0,
     "note": ""
    }
   },
@@ -12811,10 +12864,6 @@
    }
   },
   "CARiD": {
-   "topcash": {
-    "base": 1.01,
-    "note": ""
-   },
    "gocashback": {
     "base": 0.5,
     "note": ""
@@ -13271,12 +13320,8 @@
    }
   },
   "DreamCloud": {
-   "topcash": {
-    "base": 12.12,
-    "note": "Often a new-customer or limited-time rate"
-   },
    "pricecom": {
-    "base": 5.1,
+    "base": 5.0,
     "note": ""
    },
    "delta": {
@@ -13316,7 +13361,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 0.5,
+    "base": 2.0,
     "note": ""
    }
   },
@@ -13377,10 +13422,6 @@
   "Bealls": {
    "rakuten": {
     "base": 2.0,
-    "note": ""
-   },
-   "topcash": {
-    "base": 5.05,
     "note": ""
    },
    "befrugal": {
@@ -13446,26 +13487,6 @@
     "base": 2.5,
     "note": ""
    },
-   "delta": {
-    "base": 1.3,
-    "note": "1 mile/$1, valued ~1.3¢ each"
-   },
-   "american": {
-    "base": 2.25,
-    "note": "1.5 miles/$1, valued ~1.5¢ each"
-   },
-   "united": {
-    "base": 1.3,
-    "note": "1 mile/$1, valued ~1.3¢ each"
-   },
-   "southwest": {
-    "base": 1.3,
-    "note": "1 point/$1, valued ~1.3¢ each"
-   },
-   "alaska": {
-    "base": 1.5,
-    "note": "1 mile/$1, valued ~1.5¢ each"
-   },
    "fetch": {
     "base": 0,
     "flat": 0.025,
@@ -13501,10 +13522,6 @@
   "NAPA Auto Parts": {
    "befrugal": {
     "base": 6.0,
-    "note": ""
-   },
-   "pricecom": {
-    "base": 1.0,
     "note": ""
    },
    "fetch": {
@@ -15262,7 +15279,7 @@
   },
   "RevZilla": {
    "rakuten": {
-    "base": 10.0,
+    "base": 2.0,
     "note": ""
    },
    "befrugal": {
@@ -16271,16 +16288,8 @@
    }
   },
   "Ralph Lauren": {
-   "rakuten": {
-    "base": 10.0,
-    "note": ""
-   },
-   "goodshop": {
-    "base": 2.0,
-    "note": ""
-   },
    "pricecom": {
-    "base": 4.0,
+    "base": 1.0,
     "note": ""
    },
    "fetch": {
@@ -17907,18 +17916,32 @@
   "Sephora": [
    {
     "code": "LIFTCREAM",
-    "desc": "Caudalie trial size with a $40 merchandise purchase, online only",
-    "exp": "Expires Dec 10"
+    "desc": "Caudalie trial size with $40 purchase (online)",
+    "exp": "Expires Dec 12"
    },
    {
     "code": "MOROCCAN4X",
-    "desc": "4X Beauty Insider points on moroccanoil, in store and online",
-    "exp": "Expires Dec 7"
+    "desc": "4X Beauty Insider points on moroccanoil",
+    "exp": "Expires Dec 9"
    },
    {
     "code": "DGSHAMP",
-    "desc": "Dr. Groot trial size with a $30 purchase, online only",
-    "exp": "Expires Dec 8"
+    "desc": "Dr. Groot trial size with $30 purchase (online)",
+    "exp": "Expires Dec 10"
+   },
+   {
+    "code": "MASCARA",
+    "desc": "Makeup trial size with $40 purchase (online)",
+    "exp": "Expires Dec 13"
+   },
+   {
+    "code": "ALLFAVES",
+    "desc": "Free sample bag with $55+ spend (online)"
+   },
+   {
+    "code": "DAE4X",
+    "desc": "4X points on DAE products",
+    "exp": "Expires Dec 9"
    }
   ],
   "Coleman": [
@@ -18338,11 +18361,6 @@
    {
     "code": "SALE10",
     "desc": "Text SALE10 to 50443 to Get An Extra 10% off Orders"
-   }
-  ],
-  "Amazon": [
-   {
-    "code": "NONE"
    }
   ],
   "Christopher & Banks": [
@@ -18887,13 +18905,28 @@
   ],
   "ASICS": [
    {
-    "code": "ACE"
+    "code": "SAVE25",
+    "desc": "Promo code"
    },
    {
-    "code": "ANORAK"
+    "code": "RUN10",
+    "desc": "Promo code"
    },
    {
-    "code": "APPREC8U"
+    "code": "EXTRA20",
+    "desc": "Promo code"
+   },
+   {
+    "code": "FALL10",
+    "desc": "Promo code"
+   },
+   {
+    "code": "TAKE10",
+    "desc": "Promo code"
+   },
+   {
+    "code": "SAVEBIG",
+    "desc": "Promo code"
    }
   ],
   "Cole Haan": [
@@ -19128,48 +19161,38 @@
   ],
   "Albertsons": [
    {
-    "code": "BIZSAVE30",
-    "desc": "Albertsons discount available"
-   },
-   {
     "code": "SAVE30",
     "desc": "Save $30 on Your 1st Online or Delivery Order When You Spend $75+"
    },
    {
-    "code": "CELLAR4PACK",
-    "desc": "Vine and Cellar: 10% off 4+ Bottles"
-   }
-  ],
-  "Allbirds": [
-   {
-    "code": "NONE"
+    "code": "GET30",
+    "desc": "Promo code"
    }
   ],
   "Bealls": [
    {
-    "code": "ANCHOR"
+    "code": "25OFF",
+    "desc": "25% off sitewide"
    },
    {
-    "code": "AWESOME"
+    "code": "BIG25",
+    "desc": "25% off all orders"
    },
    {
-    "code": "BEALLSDAY"
-   }
-  ],
-  "CARiD": [
-   {
-    "code": "NONE"
-   }
-  ],
-  "Callaway Golf": [
-   {
-    "code": "JUNEBONUS"
+    "code": "EXTREME25",
+    "desc": "25% off sitewide"
    },
    {
-    "code": "MAYBONUS"
+    "code": "CHEER",
+    "desc": "30% off sitewide"
    },
    {
-    "code": "SEPTBONUS"
+    "code": "FABULOUS",
+    "desc": "40% off sitewide"
+   },
+   {
+    "code": "BIGDEAL",
+    "desc": "$10 off $50+, $15 off $75+, or $20 off $100+"
    }
   ],
   "AliExpress": [
@@ -19278,29 +19301,53 @@
   "Columbia Sportswear": [
    {
     "code": "19JULY65",
-    "desc": "Up to 65% off some gear"
+    "desc": "Up to 65% off select Gear"
    },
    {
     "code": "COLBACK2SCHOOL",
-    "desc": "Up to 65% off some Columbia styles"
+    "desc": "Up to 65% off select Columbia styles"
    },
    {
     "code": "COLBRR60",
-    "desc": "Up to 60% off some styles; 7 new styles added"
+    "desc": "7 New Styles Added - Up to 60% off select Styles"
+   },
+   {
+    "code": "19JUNE60",
+    "desc": "Up to 60% off select Columbia Styles"
+   },
+   {
+    "code": "19JUNE65",
+    "desc": "Up to 65% off select Brand Styles"
+   },
+   {
+    "code": "COLDEC60",
+    "desc": "Up to 60% off select Winter Styles"
    }
   ],
   "Cricut": [
    {
     "code": "MARSHIP",
-    "desc": "Free shipping to US/Canada, orders $99+"
+    "desc": "Free Shipping to U.S. and Canada on Orders of $99"
    },
    {
     "code": "APRSHIP",
-    "desc": "Free shipping to US/Canada, orders $99+"
+    "desc": "Free Shipping to US and Canada on Orders of $99"
    },
    {
     "code": "BTS50",
-    "desc": "Free shipping, orders $50+"
+    "desc": "Free Shipping on $50+ Order"
+   },
+   {
+    "code": "JUNSHIP",
+    "desc": "Free Economy Shipping on Orders Over $99 to US and Canada"
+   },
+   {
+    "code": "DECSHIP",
+    "desc": "Free Shipping on Orders of $99+"
+   },
+   {
+    "code": "AUGSHIP",
+    "desc": "Free Shipping on Orders of $99+"
    }
   ],
   "Dillard's": [
@@ -19312,11 +19359,11 @@
   "Finish Line": [
    {
     "code": "FNL10",
-    "desc": "$10 off $100+ Orders"
+    "desc": "$10 off orders of $100 or more"
    },
    {
     "code": "FNL15",
-    "desc": "$15 off $150+ Orders"
+    "desc": "$15 off orders of $150 or more"
    }
   ],
   "H&M": [
@@ -19389,119 +19436,161 @@
    {
     "code": "LS2PAIR",
     "desc": "20% off when buying 2 pairs, plus free shipping",
-    "exp": "Expires Jan 31, 2027"
+    "exp": "Expires Jan 31"
    },
    {
     "code": "LS15OFF",
-    "desc": "$15 off a $75 order, plus free shipping",
-    "exp": "Expires Jan 31, 2027"
+    "desc": "$15 off $75, plus free shipping",
+    "exp": "Expires Jan 31"
    },
    {
     "code": "SAVE10LS",
-    "desc": "$10 off a $50 order, plus free shipping"
+    "desc": "$10 off $50, plus free shipping"
    }
   ],
   "Monos": [
    {
-    "code": "LASTCHANCE50",
-    "desc": "50% off"
+    "code": "CLAIM5",
+    "desc": "Promo code"
    },
    {
-    "code": "HYBRIDSET35",
-    "desc": "35% off"
+    "code": "COMEBACK-242156",
+    "desc": "Promo code"
    },
    {
-    "code": "MIRA50",
-    "desc": "50% off"
+    "code": "CARISSAVIANCA5",
+    "desc": "Promo code"
+   },
+   {
+    "code": "BLACKFRIDAY",
+    "desc": "25% off"
+   },
+   {
+    "code": "EARLYBF",
+    "desc": "25% off"
+   },
+   {
+    "code": "SUMMER",
+    "desc": "30% off"
    }
   ],
   "NAPA Auto Parts": [
    {
     "code": "NAPATEXT",
-    "desc": "NAPA discount available"
+    "desc": "Promo code"
    },
    {
     "code": "KLA49CAEWYBP",
-    "desc": "NAPA discount available"
+    "desc": "Promo code"
    },
    {
     "code": "DELTA0123",
-    "desc": "NAPA discount available"
+    "desc": "Promo code"
+   },
+   {
+    "code": "UT1NAPA15",
+    "desc": "Promo code"
+   },
+   {
+    "code": "MONEY10",
+    "desc": "Promo code"
+   },
+   {
+    "code": "KL7WE48HB251",
+    "desc": "Promo code"
    }
   ],
   "Nectar": [
    {
-    "code": "EOCTP26",
-    "desc": "Nectar Sleep discount available"
+    "code": "THANKUDOC-MQZ6CK",
+    "desc": "50% off"
    },
    {
-    "code": "THANKUDOC-MQZ6CK",
-    "desc": "50% Off"
+    "code": "EOCTP26",
+    "desc": "Promo code"
    },
    {
     "code": "CPXQZND7",
-    "desc": "Nectar Sleep discount available"
+    "desc": "Promo code"
+   },
+   {
+    "code": "EATP26",
+    "desc": "Promo code"
+   },
+   {
+    "code": "EPPD26",
+    "desc": "Promo code"
    }
   ],
   "Newegg": [
    {
     "code": "EDUFLS12",
-    "desc": "Newegg discount available"
+    "desc": "Promo code"
    },
    {
     "code": "2DATMN",
-    "desc": "Newegg discount available"
+    "desc": "Promo code"
    },
    {
     "code": "CSCPSEPT20",
-    "desc": "Newegg discount available"
+    "desc": "Promo code"
+   },
+   {
+    "code": "AMD2114",
+    "desc": "Promo code"
+   },
+   {
+    "code": "ABSIGD50",
+    "desc": "Promo code"
+   },
+   {
+    "code": "AKUYCT4",
+    "desc": "Promo code"
    }
   ],
   "Perfumania": [
    {
-    "code": "400000071145",
-    "desc": "10% off sitewide"
+    "code": "Cyber25",
+    "desc": "Promo code"
    },
    {
-    "code": "DASH20",
-    "desc": "20% off any order"
+    "code": "Cyber20",
+    "desc": "Promo code"
    },
    {
-    "code": "TAKE10",
-    "desc": "10% off any order"
+    "code": "BLKFRI30",
+    "desc": "Promo code"
+   },
+   {
+    "code": "FLASH30",
+    "desc": "Promo code"
+   },
+   {
+    "code": "SAVE20",
+    "desc": "Promo code"
+   },
+   {
+    "code": "SAVE10",
+    "desc": "Promo code"
    }
   ],
   "Petco": [
    {
     "code": "FALLFEELS",
-    "desc": "20% off sitewide",
-    "exp": "Expires Dec 5"
-   }
-  ],
-  "RevZilla": [
-   {
-    "code": "GETDIRTY",
-    "desc": "Extra 10% off Dirt closeouts"
-   },
-   {
-    "code": "OPENBOX",
-    "desc": "Extra 15% off open-box items"
-   },
-   {
-    "code": "WH10",
-    "desc": "Extra 10% off during the warehouse sale"
+    "desc": "20% off sitewide with code FALLFEELS",
+    "exp": "Expires Dec 7"
    }
   ],
   "Safeway": [
    {
     "code": "TWENTY",
-    "desc": "$20 off + Free Delivery on Your 1st order of $49+"
+    "desc": "$20 off + free delivery on your 1st order of $49+"
    }
   ],
   "Shopbop": [
    {
     "code": "FALL",
-    "desc": "25% off select styles and favorite brands"
+    "desc": "Up to 25% off select styles and brands you love"
    },
    {
     "code": "EXTRA25",
@@ -19509,58 +19598,77 @@
    },
    {
     "code": "EXTRA10",
-    "desc": "Up to 50% off designer must-haves, plus extra 10% off sale styles"
+    "desc": "Up to 50% off designer must-haves plus extra 10% off sale styles"
+   },
+   {
+    "code": "EXTRA30",
+    "desc": "Score up to 75% off orders"
+   },
+   {
+    "code": "NEW20",
+    "desc": "20% off your first order"
+   },
+   {
+    "code": "SPRING20",
+    "desc": "20% off storewide"
    }
   ],
   "Redbubble": [
    {
     "code": "POPPROMO",
-    "desc": "20% off"
+    "desc": "20% off sitewide"
    },
    {
     "code": "SHIRTLOVE30",
-    "desc": "30% off T-shirts"
+    "desc": "30% off all T-shirts"
    },
    {
     "code": "SHOPEARLY",
-    "desc": "20-60% off"
-   }
-  ],
-  "Staples": [
-   {
-    "code": "12623",
-    "desc": "Chair Savings Event! Extra 20% off 5+ select items",
-    "exp": "Expires Dec 6"
+    "desc": "20-60% off sitewide"
    },
    {
-    "code": "16082",
-    "desc": "Chair Savings Event! Extra 10% off 2+ select items",
-    "exp": "Expires Dec 6"
+    "code": "YOUDESERVEIT",
+    "desc": "Up to 40% off sitewide"
    },
    {
-    "code": "44999",
-    "desc": "Buy 1, get 1 50% off all Velcro® products",
-    "exp": "Expires Dec 14"
+    "code": "20ALL",
+    "desc": "20% off sitewide"
+   },
+   {
+    "code": "20ART",
+    "desc": "20% off sitewide"
    }
   ],
   "Sealy": [
    {
     "code": "PPSPRING",
-    "desc": "Queen Size Posturepedic Spring, marked down from $799.00 to $699.00"
+    "desc": "Queen Posturepedic spring mattress, $699 (was $799)"
    }
   ],
   "Roaman's": [
    {
-    "code": "ACTFASTSAVE20",
-    "desc": "Roaman's discount available"
+    "code": "WOW25",
+    "desc": "Promo code"
    },
    {
-    "code": "WOW25",
-    "desc": "Roaman's discount available"
+    "code": "ACTFASTSAVE20",
+    "desc": "Promo code"
    },
    {
     "code": "WWFREE50",
-    "desc": "Roaman's discount available"
+    "desc": "Promo code"
+   },
+   {
+    "code": "JUSTFORYOU10",
+    "desc": "Promo code"
+   },
+   {
+    "code": "RMESPECIAL",
+    "desc": "Promo code"
+   },
+   {
+    "code": "FBWELCOME40",
+    "desc": "40% off"
    }
   ],
   "Tatcha": [
@@ -19627,16 +19735,29 @@
   ],
   "True Religion": [
    {
-    "code": "EXTRA20",
-    "desc": "Up to 70% off sitewide, plus extra 20% off $150+"
+    "code": "OVERNIGHT",
+    "desc": "Overnight shipping if shopping by 12/19",
+    "exp": "Expires Dec 19"
    },
    {
     "code": "TRUE20",
     "desc": "Extra 20% off sitewide, plus free shipping on $150+"
    },
    {
-    "code": "SAVE20",
-    "desc": "Extra 20% off $150+"
+    "code": "FAM30",
+    "desc": "30% off sitewide"
+   },
+   {
+    "code": "SHIPSFREE",
+    "desc": "Free shipping on $50+"
+   },
+   {
+    "code": "TRUEVIP",
+    "desc": "Extra 20% off $100+"
+   },
+   {
+    "code": "FREE2DAY",
+    "desc": "Free 2-day shipping on $200+"
    }
   ],
   "UGG": [
@@ -19679,6 +19800,18 @@
    {
     "code": "SAVEVP",
     "desc": "Up to 15% off top business products"
+   },
+   {
+    "code": "SALE20",
+    "desc": "20% off any order"
+   },
+   {
+    "code": "HOLIDAY50",
+    "desc": "Up to 50% off holiday cards and essentials"
+   },
+   {
+    "code": "AFFBMSM",
+    "desc": "10%, 15%, or 20% off 1, 2, or 3 items"
    }
   ],
   "WinkBeds": [
@@ -19699,12 +19832,6 @@
    {
     "code": "DADSGIFT19",
     "desc": "20% off men's styles, Father's Day sale"
-   }
-  ],
-  "Zara": [
-   {
-    "code": "SUMMER2026",
-    "desc": "10% off"
    }
   ],
   "iHerb": [
@@ -19984,36 +20111,36 @@
   ],
   "Avenue": [
    {
-    "code": "WWHELLO1",
-    "desc": "50% Off"
-   },
-   {
     "code": "WOW20",
-    "desc": "20% Off"
+    "desc": "20% off"
    },
    {
     "code": "FBWELCOME40",
-    "desc": "40% Off"
-   }
-  ],
-  "B&H Photo": [
-   {
-    "code": "BHNAB25",
-    "desc": "$3,000 off a Blackmagic 8TB Cloud Store Mini",
-    "exp": "Expires Dec 4"
+    "desc": "40% off"
    },
    {
-    "code": "CANONSAVEBIG",
-    "desc": "$101 off an Angler CatchLight reflector",
-    "exp": "Expires Dec 4"
+    "code": "WWHELLO1",
+    "desc": "50% off"
    },
    {
-    "code": "FRAV369",
-    "desc": "$3,000 off a Canon EOS-1D X Mark II camera",
-    "exp": "Expires Dec 4"
+    "code": "WWFREE50",
+    "desc": "Promo code"
+   },
+   {
+    "code": "PREVIEW",
+    "desc": "10% off"
+   },
+   {
+    "code": "SAVE20",
+    "desc": "Promo code"
    }
   ],
   "Bloomingdale's": [
+   {
+    "code": "ALLCLAD",
+    "desc": "Save $300 on the All-Clad Copper Core 5-Ply Bonded 10-Piece Cookware Set",
+    "exp": "Expires Dec 25"
+   },
    {
     "code": "LUCKY7",
     "desc": "$7 off $50+ order"
@@ -20021,33 +20148,37 @@
   ],
   "Boden": [
    {
-    "code": "A5V3",
-    "desc": "20% off New in Childrenswear"
-   },
-   {
     "code": "Q6C7",
     "desc": "15% off New in Womenswear"
+   },
+   {
+    "code": "A5V3",
+    "desc": "20% off New in Childrenswear"
    }
   ],
   "Clarins": [
    {
     "code": "FLASH26",
     "desc": "Flash Gift: Receive a Free 9-Piece Gift with any $100+ Order",
-    "exp": "Expires Dec 3"
+    "exp": "Expires Dec 5"
    }
   ],
   "Everlane": [
    {
     "code": "BOOM100",
-    "desc": "Everlane discount available"
+    "desc": "Promo code"
    },
    {
     "code": "BOOM150",
-    "desc": "Everlane discount available"
+    "desc": "Promo code"
    },
    {
     "code": "BOOM200",
-    "desc": "Everlane discount available"
+    "desc": "Promo code"
+   },
+   {
+    "code": "BOOM75",
+    "desc": "Promo code"
    }
   ],
   "Factor": [
@@ -20059,7 +20190,7 @@
   "FragranceX": [
    {
     "code": "PAYPAL",
-    "desc": "10% off any order with Paypal Payment."
+    "desc": "10% off any order with Paypal Payment"
    }
   ],
   "Grande Cosmetics": [
@@ -20147,22 +20278,28 @@
   ],
   "Ralph Lauren": [
    {
-    "code": "K63ZXGCFV46P6VXD",
-    "desc": "25% Off"
+    "code": "3CWBQ6M672ST5TMD",
+    "desc": "Promo code"
    },
    {
     "code": "CGMB435B7B4LQSKP",
-    "desc": "25% Off"
+    "desc": "25% off"
    },
    {
-    "code": "3CWBQ6M672ST5TMD",
-    "desc": "Ralph Lauren discount available"
-   }
-  ],
-  "Vons": [
+    "code": "K63ZXGCFV46P6VXD",
+    "desc": "25% off"
+   },
    {
-    "code": "FREEORFLASH",
-    "desc": "VONS Promo Code (labeled May Work)"
+    "code": "4FBGG3RPG63DSDDD",
+    "desc": "30% off"
+   },
+   {
+    "code": "577HXDXCSRBWRH6M",
+    "desc": "25% off"
+   },
+   {
+    "code": "6TSPNQSSQVX4DXWC",
+    "desc": "25% off"
    }
   ],
   "BJ's Wholesale": [
@@ -20305,6 +20442,58 @@
    {
     "code": "PBJ232023153402019321954",
     "desc": "15% Off"
+   }
+  ],
+  "Carhartt": [
+   {
+    "code": "BOX100",
+    "desc": "Free lunch box with $100 spend"
+   },
+   {
+    "code": "NLD8",
+    "desc": "Promo code"
+   },
+   {
+    "code": "EXTRA20",
+    "desc": "Extra 20% off select clearance"
+   },
+   {
+    "code": "25OFF",
+    "desc": "25% off clearance"
+   },
+   {
+    "code": "NS12",
+    "desc": "Promo code"
+   },
+   {
+    "code": "3AQS10",
+    "desc": "Promo code"
+   }
+  ],
+  "Mango": [
+   {
+    "code": "MANGO30",
+    "desc": "30% off"
+   },
+   {
+    "code": "EARLY30",
+    "desc": "30% off"
+   },
+   {
+    "code": "FLASH30",
+    "desc": "30% off"
+   },
+   {
+    "code": "SALE30",
+    "desc": "30% off"
+   },
+   {
+    "code": "WELCOME10",
+    "desc": "Promo code"
+   },
+   {
+    "code": "MNG40",
+    "desc": "40% off"
    }
   ]
  },
