@@ -24,8 +24,9 @@
 - Airline portals (Delta, American, United, Southwest, Alaska/Atmos) share store IDs: `.../me____.htm?gmid=<id>` (Target 18, Kohl's 1792).
 
 ## Coupon codes (app 1.3+)
-While fetching each Capital One Shopping store page, also list its coupon CODES (skip no-code "deals"). Pick up to 3:
+While fetching each Capital One Shopping store page, also list its coupon CODES (skip no-code "deals"). Pick up to 6:
 prefer ones with an expiry date or a recent "last used", then most uses; skip expired or obviously unrelated codes.
+KEEP codes whose only description is generic (like "<Store> discount available"): use desc "Promo code" for them. Never drop a real code just because its description is vague.
 Write `{"Store": [{"code": "...", "desc": "<=80 chars", "exp": "Expires Oct 12"}]}` (exp optional; turn "in 2 days" into a date)
 for every store whose page loaded — `[]` when it loaded with no codes. Then `python3 tools/apply_coupons.py rates.json <file>`.
 

@@ -11,7 +11,7 @@ NEW = set(json.load(open(NEWF))) if os.path.exists(NEWF) else set()
 FETCH_ROW = {'base': 0, 'flat': 0.025, 'note': 'Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app.'}
 added = []
 for store, codes in new.items():
-    codes = [c for c in codes if c.get('code')][:3]
+    codes = [c for c in codes if c.get('code')][:6]
     if store not in d['stores'] and store in NEW and codes:
         d['stores'][store] = {'fetch': dict(FETCH_ROW)}; added.append(store)
     if store not in d['stores']: continue

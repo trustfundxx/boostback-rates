@@ -830,3 +830,14 @@ else:
         t = re.sub(r"versionCode (\d+)", lambda m: "versionCode %d" % (int(m.group(1)) + 1), t, count=1)
         open(g, "w").write(t)
         print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))
+
+# 1.7: show up to 6 coupon codes per store
+h = open(p, encoding="utf-8").read()
+a = "const codes = (LIVE_COUPONS[currentStore] || []).filter(c => c && c.code).slice(0, 3);"
+if a.replace("slice(0, 3)", "slice(0, 6)") in h:
+    print("6 coupon codes already in. OK")
+elif h.count(a) == 1:
+    open(p, "w", encoding="utf-8").write(h.replace(a, a.replace("slice(0, 3)", "slice(0, 6)")))
+    print("Now shows up to 6 coupon codes. OK")
+else:
+    print("6 coupon codes: could not find the spot. Nothing changed.")
