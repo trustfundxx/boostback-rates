@@ -27,7 +27,8 @@
 While fetching each Capital One Shopping store page, also list its coupon CODES (skip no-code "deals"). Pick up to 6:
 prefer ones with an expiry date or a recent "last used", then most uses; skip expired or obviously unrelated codes.
 KEEP codes whose only description is generic (like "<Store> discount available"): use desc "Promo code" for them. Never drop a real code just because its description is vague.
-Write `{"Store": [{"code": "...", "desc": "<=80 chars", "exp": "Expires Oct 12"}]}` (exp optional; turn "in 2 days" into a date)
+FRESHNESS: add "used" with the page's last-used text for each code (e.g. "2 days ago", "3 hours ago"). Skip codes last used more than 30 days ago and codes whose expiry date has passed. apply_coupons.py also enforces this and shows "used 2 days ago" to shoppers.
+Write `{"Store": [{"code": "...", "desc": "<=80 chars", "exp": "Expires Oct 12", "used": "2 days ago"}]}` (exp optional; turn "in 2 days" into a date)
 for every store whose page loaded — `[]` when it loaded with no codes. Then `python3 tools/apply_coupons.py rates.json <file>`.
 
 ## Sign-up links
