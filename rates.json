@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T18:55:52.314219Z",
+ "generated_at": "2026-12-08T10:56:51.256432Z",
  "featured": [
   "eBay",
   "PetSmart",
@@ -618,8 +618,8 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 2.0,
-    "note": "Up to 2% — varies by category or new customers"
+    "base": 1.0,
+    "note": ""
    }
   },
   "Backcountry": {
@@ -736,7 +736,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 2.0,
+    "base": 1.0,
     "note": ""
    }
   },
@@ -812,12 +812,16 @@
    }
   },
   "Bath & Body Works": {
+   "topcash": {
+    "base": 4.84,
+    "note": ""
+   },
    "gocashback": {
     "base": 6.4,
     "note": ""
    },
    "pricecom": {
-    "base": 7.0,
+    "base": 1.1,
     "note": ""
    },
    "fetch": {
@@ -2054,7 +2058,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 3.0,
+    "base": 2.0,
     "note": ""
    }
   },
@@ -3746,7 +3750,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 3.0,
+    "base": 2.0,
     "note": ""
    }
   },
@@ -4260,7 +4264,7 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 0.5,
+    "base": 1.0,
     "note": ""
    }
   },
@@ -6963,8 +6967,8 @@
     "note": "Scan any receipt for at least 25 points (about 3¢). Bigger offers show in the Fetch app."
    },
    "cap1": {
-    "base": 3.5,
-    "note": "Up to 3.5% — varies by category or new customers"
+    "base": 2.5,
+    "note": "Up to 2.5% — varies by category or new customers"
    }
   },
   "Michael Kors": {
@@ -18138,16 +18142,29 @@
   ],
   "Office Depot": [
    {
-    "code": "YES30",
-    "desc": "$30 off a $150 regular-price purchase"
-   },
-   {
-    "code": "YES40",
-    "desc": "$40 off a $200 regular-price purchase"
+    "code": "FALL20",
+    "desc": "20% off qualifying Print Services · used 6 hours ago",
+    "exp": "Expires Dec 20"
    },
    {
     "code": "YES20",
-    "desc": "$20 off a $100 purchase"
+    "desc": "$20 off a $100 regular-price purchase · used 14 hours ago"
+   },
+   {
+    "code": "SUPPLY40",
+    "desc": "Buy one, get one 40% off select 3M brands · used 17 hours ago"
+   },
+   {
+    "code": "2FOR80",
+    "desc": "Two Boise X-9 10-ream packs for $80 · used 22 hours ago"
+   },
+   {
+    "code": "RIDE15",
+    "desc": "Free $15 Uber or Lyft card with $75 purchase · used 1 day ago"
+   },
+   {
+    "code": "WINE26",
+    "desc": "Free wine opener with $150 purchase · used 2 days ago"
    }
   ],
   "PetSmart": [
@@ -18336,11 +18353,6 @@
    }
   ],
   "Merrell": [
-   {
-    "code": "SAVE40",
-    "desc": "Extra 40% off select styles",
-    "exp": "Expires Dec 7"
-   },
    {
     "code": "GETOUTSIDE",
     "desc": "$20 off orders of $100+"
@@ -18584,11 +18596,6 @@
    }
   ],
   "Walgreens": [
-   {
-    "code": "CYBER20",
-    "desc": "Extra 20% off Eligible items Sitewide.",
-    "exp": "Expires Dec 6"
-   },
    {
     "code": "FSA25",
     "desc": "Maximize Your FSA/HSA Dollars: 25% off Regular Priced Eligible items.",
@@ -18892,13 +18899,6 @@
     "desc": "25% Off"
    }
   ],
-  "Puma": [
-   {
-    "code": "CHEER",
-    "desc": "Cyber Monday - Up to 60% off + Extra 20% off",
-    "exp": "Expires Dec 7"
-   }
-  ],
   "Rhone": [
    {
     "code": "HELEN",
@@ -19018,23 +19018,28 @@
   ],
   "Abercrombie & Fitch": [
    {
-    "code": "DRESSYAF",
-    "desc": "Abercrombie Promo Code"
+    "code": "JENREED",
+    "desc": "Promo code · used 2 hours ago"
    },
    {
-    "code": "AFMOLLIE",
-    "desc": "Abercrombie Promo Code"
+    "code": "KING",
+    "desc": "10% Off · used 5 hours ago"
    },
    {
-    "code": "FESTIVEAF",
-    "desc": "Abercrombie Coupon Code"
-   }
-  ],
-  "J.Crew": [
+    "code": "WISHLIST15",
+    "desc": "Promo code · used 18 hours ago"
+   },
    {
-    "code": "CARDLOVE",
-    "desc": "Enjoy an Extra 20% Off With Your J.Crew Credit Card with code CARDLOVE",
-    "exp": "Dec 6, 2026"
+    "code": "AFLOVERLY",
+    "desc": "Promo code · used 20 hours ago"
+   },
+   {
+    "code": "SHOPMYAF",
+    "desc": "Promo code · used 1 day ago"
+   },
+   {
+    "code": "CYBERAF",
+    "desc": "Promo code · used 3 days ago"
    }
   ],
   "Casper": [
@@ -19782,13 +19787,6 @@
     "desc": "Promo code"
    }
   ],
-  "Petco": [
-   {
-    "code": "FALLFEELS",
-    "desc": "20% off sitewide with code FALLFEELS",
-    "exp": "Expires Dec 7"
-   }
-  ],
   "Safeway": [
    {
     "code": "TWENTY",
@@ -20227,21 +20225,6 @@
     "desc": "Promo code"
    }
   ],
-  "GNC": [
-   {
-    "code": "34104",
-    "desc": "Creatine Week",
-    "exp": "Expires Dec 10"
-   },
-   {
-    "code": "33903",
-    "desc": "Promo code"
-   },
-   {
-    "code": "36461",
-    "desc": "Promo code"
-   }
-  ],
   "Indochino": [
    {
     "code": "BUNDLES",
@@ -20268,19 +20251,17 @@
   ],
   "Acme Tools": [
    {
-    "code": "KTBMSM",
-    "desc": "Buy $100+ of Klein Tools and Save 10-20%",
-    "exp": "Expires Dec 15"
+    "code": "DFP12",
+    "desc": "Buy DEWALT Fall Protection items and save 12% · used 10 hours ago"
    },
    {
-    "code": "DIABLO10",
-    "desc": "Buy Diablo items and Save 10%",
-    "exp": "Expires Dec 15"
+    "code": "KROILBF",
+    "desc": "Buy Kroil items and save 20% · used 14 hours ago",
+    "exp": "Expires Dec 10"
    },
    {
-    "code": "ACCESS10",
-    "desc": "Buy DEWALT Screwdriving Bits and Save 10%",
-    "exp": "Expires Dec 15"
+    "code": "SAVESUNEX",
+    "desc": "Buy Sunex items and save 15% · used 14 hours ago"
    }
   ],
   "AllSaints": [
@@ -20322,16 +20303,12 @@
   ],
   "Cabela's": [
    {
-    "code": "STOREPICKUP",
-    "desc": "10% off Bopis is Back Pick Up In-Store or Ship to Store"
-   },
-   {
     "code": "CAVECLEAR10",
     "desc": "Additional 10% off Clearance items"
    },
    {
     "code": "COLUMBIA25",
-    "desc": "Save 25% on All Columbia Styles"
+    "desc": "25% off all Columbia styles"
    }
   ],
   "Avenue": [
@@ -20592,29 +20569,45 @@
   "AKIRA": [
    {
     "code": "2QV5JGS8C7JF",
-    "desc": "Promo code"
+    "desc": "Promo code · used 52 minutes ago"
    },
    {
     "code": "20%OFFHTS492S",
-    "desc": "Promo code"
+    "desc": "Promo code · used 4 hours ago"
    },
    {
     "code": "15-X1PXP11",
     "desc": "15% Off"
+   },
+   {
+    "code": "AKIRAAPP",
+    "desc": "10% Off"
    }
   ],
   "Aerosoles": [
+   {
+    "code": "AEROMYSTERY",
+    "desc": "Mystery Sale, 40% off sitewide"
+   },
+   {
+    "code": "EASY50",
+    "desc": "50% off select summer styles"
+   },
+   {
+    "code": "GOBLACK",
+    "desc": "Promo code"
+   },
+   {
+    "code": "HOHOHO",
+    "desc": "Promo code"
+   },
    {
     "code": "ICONS25",
     "desc": "25% off iconic styles"
    },
    {
-    "code": "PASSWORD123",
-    "desc": "25% off sitewide"
-   },
-   {
-    "code": "SHARETHELOVE",
-    "desc": "$25 off orders of $100 or more"
+    "code": "LEAPYEAR",
+    "desc": "29% off any order"
    }
   ],
   "Anne Klein": [
