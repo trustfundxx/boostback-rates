@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T18:55:52.314219Z",
+ "generated_at": "2026-12-08T14:54:25.315795Z",
  "featured": [
   "eBay",
   "PetSmart",
@@ -187,7 +187,7 @@
   },
   "Academy Sports + Outdoors": {
    "rakuten": {
-    "base": 6.0,
+    "base": 10.0,
     "note": ""
    },
    "befrugal": {
@@ -18337,11 +18337,6 @@
   ],
   "Merrell": [
    {
-    "code": "SAVE40",
-    "desc": "Extra 40% off select styles",
-    "exp": "Expires Dec 7"
-   },
-   {
     "code": "GETOUTSIDE",
     "desc": "$20 off orders of $100+"
    },
@@ -18584,11 +18579,6 @@
    }
   ],
   "Walgreens": [
-   {
-    "code": "CYBER20",
-    "desc": "Extra 20% off Eligible items Sitewide.",
-    "exp": "Expires Dec 6"
-   },
    {
     "code": "FSA25",
     "desc": "Maximize Your FSA/HSA Dollars: 25% off Regular Priced Eligible items.",
@@ -18892,13 +18882,6 @@
     "desc": "25% Off"
    }
   ],
-  "Puma": [
-   {
-    "code": "CHEER",
-    "desc": "Cyber Monday - Up to 60% off + Extra 20% off",
-    "exp": "Expires Dec 7"
-   }
-  ],
   "Rhone": [
    {
     "code": "HELEN",
@@ -19030,13 +19013,6 @@
     "desc": "Abercrombie Coupon Code"
    }
   ],
-  "J.Crew": [
-   {
-    "code": "CARDLOVE",
-    "desc": "Enjoy an Extra 20% Off With Your J.Crew Credit Card with code CARDLOVE",
-    "exp": "Dec 6, 2026"
-   }
-  ],
   "Casper": [
    {
     "code": "FFPARTNER",
@@ -19139,32 +19115,6 @@
     "code": "FALL93A26",
     "desc": "10% off Fall Seasonal Categories",
     "exp": "Expires in 7 days"
-   }
-  ],
-  "ASICS": [
-   {
-    "code": "FINALE",
-    "desc": "30% off almost everything"
-   },
-   {
-    "code": "SAVINGS",
-    "desc": "40% off fan-favorite footwear and apparel"
-   },
-   {
-    "code": "DRIP50",
-    "desc": "50% off full-price apparel"
-   },
-   {
-    "code": "BIGDEAL",
-    "desc": "70% off DS Trainer 25 and Noosa Tri 12"
-   },
-   {
-    "code": "APPREC8U",
-    "desc": "Member week, up to 20% off"
-   },
-   {
-    "code": "SPEED25",
-    "desc": "Extra 25% off GEL-DS Trainer 24, Roadhawk FF, Dynaflyte 3 and more for members"
    }
   ],
   "Cole Haan": [
@@ -19780,13 +19730,6 @@
    {
     "code": "SAVE10",
     "desc": "Promo code"
-   }
-  ],
-  "Petco": [
-   {
-    "code": "FALLFEELS",
-    "desc": "20% off sitewide with code FALLFEELS",
-    "exp": "Expires Dec 7"
    }
   ],
   "Safeway": [
@@ -20845,58 +20788,6 @@
    {
     "code": "1MOJP",
     "desc": "Apply code 1MOJP at checkout to see savings. · used 16 hours ago"
-   }
-  ],
-  "Allbirds": [
-   {
-    "code": "AFF-FIRST15",
-    "desc": "15% off first purchase (new customers)"
-   },
-   {
-    "code": "AFF-MIZZLE",
-    "desc": "20-30% off Wool Runner / Wool Runner-Up Mizzles"
-   },
-   {
-    "code": "EBF30",
-    "desc": "Extra 30% off select styles and colors"
-   },
-   {
-    "code": "EXTRA30",
-    "desc": "Sale on sale: extra 30% off select styles and colors"
-   },
-   {
-    "code": "SPRING30",
-    "desc": "Spring sale: up to 30% off select styles"
-   },
-   {
-    "code": "SMALLBIRDS25",
-    "desc": "Select kids' shoes at $25"
-   }
-  ],
-  "Ardene": [
-   {
-    "code": "5OFF100",
-    "desc": "$5 off orders of $100+"
-   },
-   {
-    "code": "ARDENEFIVE",
-    "desc": "$5 off orders of $75+"
-   },
-   {
-    "code": "ARDENETEN",
-    "desc": "$10 off orders of $100+"
-   },
-   {
-    "code": "SAVEONSALE",
-    "desc": "Extra 20% off sale items"
-   },
-   {
-    "code": "SHOP20",
-    "desc": "Extra 20% off everything on $50+ orders"
-   },
-   {
-    "code": "SPRING20OFF",
-    "desc": "Extra 20% off orders"
    }
   ],
   "CARiD": [
