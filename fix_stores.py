@@ -1044,3 +1044,132 @@ elif h.count(a) == 1:
     print("Android paywall turned on. OK")
 else:
     print("Android paywall: could not find the spot. Nothing changed.")
+
+# 1.8: "Cards" tab - which of your cards pays the most anywhere (restaurants, gas, groceries...) + 5% activation reminders
+h = open(p, encoding="utf-8").read()
+if "function renderCardsMode(" in h:
+    print("Cards tab already in. OK")
+else:
+    JS = r"""// ===== 1.8: Cards tab =====
+let PLACE = null;
+function fmtDay(iso){ const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function placeRate(c, pl){
+  const t = todayISO();
+  const store = pl.store || null;
+  const cat = store ? ((CARDS.categories || {})[store] || 'other') : pl.id;
+  const n = c.notes || {};
+  let r = c.base || 0, note = '';
+  if(store && c.stores && c.stores[store] != null && c.stores[store] > r){ r = c.stores[store]; note = n[store] || ''; }
+  if(c.cats){
+    let cr = c.cats[cat];
+    if(cat === 'online' && cr == null) cr = c.cats.retail;
+    if((c.online_only || []).indexOf(cat) >= 0) cr = null;
+    if(cr != null && cr > r){ r = cr; note = n[cat] || (cat === 'online' ? (n.retail || '') : ''); }
+  }
+  (c.rotations || []).forEach(q => {
+    if(t >= q.start && t <= q.end && (q.cats || []).indexOf(cat) >= 0 && q.rate > r){
+      r = q.rate; note = q.rate + '% through ' + fmtDay(q.end) + ' if you activated it (up to $1,500)';
+    }
+  });
+  return { rate: r, note };
+}
+function rateText(c, r){ return c.unit === 'x' ? r + 'x points' : (Math.round(r * 10) / 10) + '%'; }
+function activationHTML(){
+  const t = todayISO(), soon = new Date(Date.now() + 31 * 864e5).toISOString().slice(0, 10);
+  let out = '';
+  (CARDS.cards || []).forEach(c => {
+    if(MY_CARDS.indexOf(c.id) < 0 || !c.rotations) return;
+    c.rotations.forEach(q => {
+      const now = t >= q.start && t <= q.end, next = q.start > t && q.start <= soon;
+      if(!now && !next) return;
+      if(q.activate_by && t > q.activate_by) return;
+      out += `<div class="act-row"><strong>${esc(c.name)}:</strong> ${q.rate}% on ${esc(q.label)} ${now ? 'through ' + fmtDay(q.end) : 'starting ' + fmtDay(q.start)}.
+        ${c.activate ? `<a class="go-link" href="${esc(c.activate)}">Activate it ›</a>` : ''}
+        ${c.activate_note ? `<div class="act-note">${esc(c.activate_note)}</div>` : ''}</div>`;
+    });
+  });
+  return out ? '<div class="coupon-card stack-card"><div class="coupon-label">5% BONUS CATEGORIES ON YOUR CARDS</div>' + out + '</div>' : '';
+}
+function renderCardsMode(){
+  const box = document.getElementById('cardsBox');
+  if(!box) return;
+  if(!CARDS){ box.innerHTML = '<p class="fav-tip" style="padding:0 22px;">Loading cards…</p>'; return; }
+  const places = CARDS.places || [];
+  let html = '<p class="cards-intro">Where are you paying? We\'ll tell you which of your cards pays the most there.</p>';
+  if(!MY_CARDS.length){
+    html += `<div class="coupon-card stack-card"><p class="coupon-desc" style="margin-top:0;">First, turn on the credit cards you have.</p><button class="stack-add" onclick="showView('settings')">Pick your cards ›</button></div>`;
+  }
+  html += activationHTML();
+  html += '<div class="place-grid">' + places.map((pl, i) => `<button class="${PLACE === i ? 'on' : ''}" onclick="pickPlace(${i})">${esc(pl.name)}</button>`).join('') + '</div>';
+  if(PLACE !== null && places[PLACE] && MY_CARDS.length){
+    const pl = places[PLACE];
+    const rows = (CARDS.cards || []).filter(c => MY_CARDS.indexOf(c.id) >= 0)
+      .map(c => ({ c, x: placeRate(c, pl) })).filter(o => o.x.rate > 0).sort((a, b) => b.x.rate - a.x.rate);
+    if(rows.length){
+      const w = rows[0];
+      html += `<div class="winner-card"><p class="winner-sub">USE THIS CARD · ${esc(pl.name)}</p><div class="winner-name">${esc(w.c.name)}</div>
+        <div class="winner-figures"><div><div class="big">${rateText(w.c, w.x.rate)}</div><div class="label">BACK HERE</div></div></div>
+        ${w.x.note ? `<p class="winner-note">${esc(w.x.note)}</p>` : ''}</div>`;
+      if(rows.length > 1) html += '<div class="rest-label">YOUR OTHER CARDS HERE</div><div class="alt-list">' + rows.slice(1).map(o => `
+        <div class="alt-row"><div><div class="name">${esc(o.c.name)}</div>${o.x.note ? `<div class="note">${esc(o.x.note)}</div>` : ''}</div>
+        <div class="value">${rateText(o.c, o.x.rate)}</div></div>`).join('') + '</div>';
+      if(rows.some(o => o.c.unit === 'x')) html += '<p class="disclaimer">Points cards show points per $1. Rates are each card\'s standard rewards; check your card\'s app for limits.</p>';
+    }
+  }
+  box.innerHTML = html;
+}
+function pickPlace(i){
+  if(PAYWALL_ENABLED && !hasProAccess){
+    rcReady.then(() => { if(hasProAccess) pickPlace(i); else showPaywall(); });
+    return;
+  }
+  PLACE = i;
+  renderCardsMode();
+  const r = document.querySelector('#cardsBox .winner-card');
+  if(r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+"""
+    CSS = """  .cards-intro{font-size:13px; color:#5a5648; margin:4px 22px 0; line-height:1.5;}
+  .place-grid{padding:14px 22px 8px; display:flex; flex-wrap:wrap; gap:8px;}
+  .place-grid button{font-family:var(--font-body); font-size:12.5px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer;}
+  .place-grid button.on{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  #cardsBox .winner-card{margin-top:10px;}
+  .act-row{font-size:12.5px; color:var(--ink); padding:8px 0; border-top:1px dashed var(--line); line-height:1.45;}
+  .act-row:first-of-type{border-top:none; padding-top:0;}
+  .act-row .go-link{display:inline-block; margin-top:4px;}
+  .act-note{font-size:11px; color:#8a8577; margin-top:3px;}
+</style>"""
+    sw = [
+      ("</style>", CSS),
+      ("""<button id="modeFlights" onclick="setMode('flights')">Flights</button>""",
+       """<button id="modeFlights" onclick="setMode('flights')">Flights</button>\n        <button id="modeCards" onclick="setMode('cards')">Cards</button>"""),
+      ('<div id="productResult" style="display:none;"></div>',
+       '<div id="productResult" style="display:none;"></div>\n    <div id="cardsBox" style="display:none;"></div>'),
+      ("document.querySelector('.search-box').style.display = m === 'flights' ? 'none' : '';",
+       "document.querySelector('.search-box').style.display = (m === 'flights' || m === 'cards') ? 'none' : '';\n  document.getElementById('modeCards').classList.toggle('on', m === 'cards');\n  document.getElementById('cardsBox').style.display = m === 'cards' ? 'block' : 'none';\n  if(m === 'cards') renderCardsMode();"),
+      ("  lsSet('bb_cards', MY_CARDS);\n  renderCardPicker();",
+       "  lsSet('bb_cards', MY_CARDS);\n  renderCardPicker();\n  if(searchMode === 'cards') renderCardsMode();"),
+      ("  renderFavs();\n  if(currentStore) renderResult();\n  if(document.getElementById('view-settings')",
+       "  renderFavs();\n  if(searchMode === 'cards') renderCardsMode();\n  if(currentStore) renderResult();\n  if(document.getElementById('view-settings')"),
+      ("// ===== RevenueCat Paywall =====", JS + "// ===== RevenueCat Paywall ====="),
+    ]
+    bad = [a[:50] for a, b in sw if h.count(a) != 1]
+    if bad:
+        print("Cards tab: could not find the spot. Nothing changed.", bad)
+    else:
+        for a, b in sw: h = h.replace(a, b, 1)
+        open(p, "w", encoding="utf-8").write(h)
+        print("Cards tab added. OK")
+        x = home + "/ios/App/App.xcodeproj/project.pbxproj"
+        t = open(x).read()
+        t = re.sub(r"CURRENT_PROJECT_VERSION = (\d+);", lambda m: "CURRENT_PROJECT_VERSION = %d;" % (int(m.group(1)) + 1), t)
+        t = t.replace("MARKETING_VERSION = 1.7;", "MARKETING_VERSION = 1.8;")
+        open(x, "w").write(t)
+        print("iOS:", sorted(set(re.findall(r"MARKETING_VERSION = [^;]+;|CURRENT_PROJECT_VERSION = \d+;", t))))
+        g = home + "/android/app/build.gradle"
+        t = open(g).read()
+        t = re.sub(r"versionCode (\d+)", lambda m: "versionCode %d" % (int(m.group(1)) + 1), t, count=1)
+        t = t.replace('versionName "1.7"', 'versionName "1.8"')
+        open(g, "w").write(t)
+        print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))

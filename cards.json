@@ -124,11 +124,38 @@
    "rotating": {
     "rate": 5,
     "cats": [
-     "grocery"
+     "grocery",
+     "streaming"
     ],
     "stores": [],
     "note": "5% Jan–Mar 2027 at grocery stores (not Walmart or Target) and select streaming, on up to $1,500 if you activated it"
-   }
+   },
+   "activate": "https://www.chase.com/freedomflex",
+   "rotations": [
+    {
+     "start": "2026-10-01",
+     "end": "2026-12-31",
+     "rate": 5,
+     "cats": [
+      "grocery",
+      "dining"
+     ],
+     "label": "grocery stores and dining",
+     "activate_by": "2026-12-14"
+    },
+    {
+     "start": "2027-01-01",
+     "end": "2027-03-31",
+     "rate": 5,
+     "cats": [
+      "grocery",
+      "streaming"
+     ],
+     "label": "grocery stores (not Walmart or Target) and select streaming",
+     "activate_by": "2027-03-14"
+    }
+   ],
+   "activate_note": "Chase pays 5% for the whole quarter if you activate by the 14th of its last month."
   },
   {
    "id": "discover",
@@ -143,14 +170,43 @@
     ],
     "stores": [],
     "note": "5% Jan–Mar 2027 at grocery, home improvement and department stores, on up to $1,500 if you activated it"
-   }
+   },
+   "activate": "https://www.discover.com/credit-cards/cashback-bonus/cashback-calendar.html",
+   "rotations": [
+    {
+     "start": "2026-10-01",
+     "end": "2026-12-31",
+     "rate": 5,
+     "cats": [
+      "entertainment",
+      "dining",
+      "utilities"
+     ],
+     "label": "restaurants, entertainment and utilities"
+    },
+    {
+     "start": "2027-01-01",
+     "end": "2027-03-31",
+     "rate": 5,
+     "cats": [
+      "grocery",
+      "homeimprovement",
+      "department"
+     ],
+     "label": "grocery stores (not Walmart or Target), home improvement stores and department stores"
+    }
+   ],
+   "activate_note": "Discover only pays 5% on purchases made after you activate."
   },
   {
    "id": "bcp",
    "name": "Amex Blue Cash Preferred",
    "base": 1,
    "cats": {
-    "grocery": 6
+    "grocery": 6,
+    "streaming": 6,
+    "gas": 3,
+    "transit": 3
    },
    "notes": {
     "grocery": "6% at U.S. supermarkets on up to $6,000 a year"
@@ -162,7 +218,8 @@
    "base": 1,
    "cats": {
     "grocery": 3,
-    "retail": 3
+    "retail": 3,
+    "gas": 3
    },
    "notes": {
     "retail": "3% on U.S. online shopping, up to $6,000 a year",
@@ -191,12 +248,17 @@
    "cats": {
     "dining": 3,
     "grocery": 3,
+    "gas": 3,
+    "streaming": 3,
     "travel": 2,
     "airline": 2
    },
    "notes": {
     "grocery": "3x on online grocery orders (not Walmart, Target or warehouse clubs)"
-   }
+   },
+   "online_only": [
+    "grocery"
+   ]
   },
   {
    "id": "savor",
@@ -204,7 +266,9 @@
    "base": 1,
    "cats": {
     "dining": 3,
-    "grocery": 3
+    "grocery": 3,
+    "entertainment": 3,
+    "streaming": 3
    }
   },
   {
@@ -223,7 +287,9 @@
    "name": "Prime Visa",
    "base": 1,
    "cats": {
-    "dining": 2
+    "dining": 2,
+    "gas": 2,
+    "transit": 2
    },
    "stores": {
     "Amazon": 5,
@@ -252,15 +318,97 @@
    "cats": {
     "dining": 3,
     "travel": 3,
-    "airline": 3
+    "airline": 3,
+    "gas": 4
    },
    "stores": {
     "Costco": 2
+   },
+   "notes": {
+    "gas": "5% at Costco gas, 4% at other gas stations, on up to $7,000 a year"
    }
   }
  ],
  "quarter_info": {
   "discover": "5% back at grocery stores (not Walmart or Target), home improvement stores and department stores (up to $1,500 in purchases Jan–Mar, activation required)",
   "chase": "5% back at grocery stores (not Walmart or Target) and on select streaming services (up to $1,500 in purchases Jan–Mar, activation required)"
- }
+ },
+ "places": [
+  {
+   "id": "dining",
+   "name": "Restaurants & takeout"
+  },
+  {
+   "id": "grocery",
+   "name": "Grocery stores"
+  },
+  {
+   "id": "gas",
+   "name": "Gas stations"
+  },
+  {
+   "id": "drugstore",
+   "name": "Drugstores"
+  },
+  {
+   "id": "streaming",
+   "name": "Streaming"
+  },
+  {
+   "id": "entertainment",
+   "name": "Movies, concerts & events"
+  },
+  {
+   "id": "airline",
+   "name": "Flights (airline direct)"
+  },
+  {
+   "id": "travel",
+   "name": "Hotels & rental cars"
+  },
+  {
+   "id": "transit",
+   "name": "Uber, Lyft & transit"
+  },
+  {
+   "id": "homeimprovement",
+   "name": "Home improvement"
+  },
+  {
+   "id": "department",
+   "name": "Department stores"
+  },
+  {
+   "id": "utilities",
+   "name": "Utility bills"
+  },
+  {
+   "id": "online",
+   "name": "Online shopping"
+  },
+  {
+   "store": "Amazon",
+   "name": "Amazon"
+  },
+  {
+   "store": "Target",
+   "name": "Target"
+  },
+  {
+   "store": "Walmart",
+   "name": "Walmart"
+  },
+  {
+   "store": "Costco",
+   "name": "Costco"
+  },
+  {
+   "store": "Whole Foods",
+   "name": "Whole Foods"
+  },
+  {
+   "id": "other",
+   "name": "Everything else"
+  }
+ ]
 }
