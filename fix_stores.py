@@ -1031,3 +1031,16 @@ loadExtras();
         t = t.replace('versionName "1.6"', 'versionName "1.7"')
         open(g, "w").write(t)
         print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))
+
+# 1.7: paywall on Android too (it was iPhone only)
+h = open(p, encoding="utf-8").read()
+a = "const PAYWALL_ENABLED = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios');"
+b = "const PAYWALL_ENABLED = !!(window.Capacitor && window.Capacitor.getPlatform && ['ios', 'android'].indexOf(window.Capacitor.getPlatform()) >= 0);"
+if b in h:
+    print("Android paywall already on. OK")
+elif h.count(a) == 1:
+    h = h.replace(a, b).replace("No active subscription found for this Apple ID.", "No active subscription found for this account.").replace("Subscriptions only work in the iPhone app.", "Subscriptions only work in the phone app.")
+    open(p, "w", encoding="utf-8").write(h)
+    print("Android paywall turned on. OK")
+else:
+    print("Android paywall: could not find the spot. Nothing changed.")
