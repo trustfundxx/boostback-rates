@@ -1,0 +1,266 @@
+{
+ "updated": "2026-12-27",
+ "quarter": {
+  "label": "Jan–Mar 2027",
+  "start": "2027-01-01",
+  "end": "2027-03-31"
+ },
+ "retail": [
+  "online",
+  "grocery",
+  "wholesale",
+  "superstore",
+  "drugstore",
+  "homeimprovement",
+  "department",
+  "amazon"
+ ],
+ "categories": {
+  "99 Ranch Market": "grocery",
+  "Ace Hardware": "homeimprovement",
+  "Acme Markets": "grocery",
+  "Albertsons": "grocery",
+  "Amazon": "amazon",
+  "BJ's Wholesale": "wholesale",
+  "Bealls": "department",
+  "Belk": "department",
+  "Bloomingdale's": "department",
+  "Booking.com": "travel",
+  "Boscov's": "department",
+  "CVS": "drugstore",
+  "Costco": "wholesale",
+  "Delta Air Lines": "airline",
+  "Dierbergs": "grocery",
+  "Dillard's": "department",
+  "DoorDash": "dining",
+  "Expedia": "travel",
+  "Floor & Decor": "homeimprovement",
+  "Food Lion": "grocery",
+  "Fred Meyer": "grocery",
+  "Gelson's": "grocery",
+  "Giant Food": "grocery",
+  "Grocery Outlet": "grocery",
+  "Grubhub": "dining",
+  "Hannaford": "grocery",
+  "Harris Teeter": "grocery",
+  "Hertz": "travel",
+  "Hilton": "travel",
+  "Home Depot": "homeimprovement",
+  "Hotels.com": "travel",
+  "Hyatt": "travel",
+  "IHG Hotels & Resorts": "travel",
+  "JCPenney": "department",
+  "JetBlue": "airline",
+  "Jewel-Osco": "grocery",
+  "King Soopers": "grocery",
+  "Kohl's": "department",
+  "Kroger": "grocery",
+  "LL Flooring": "homeimprovement",
+  "Lowe's": "homeimprovement",
+  "Lowes Foods": "grocery",
+  "Lucky Supermarkets": "grocery",
+  "Macy's": "department",
+  "Market Basket": "grocery",
+  "Marriott Bonvoy": "travel",
+  "Menards": "homeimprovement",
+  "National Car Rental": "travel",
+  "Natural Grocers": "grocery",
+  "Neiman Marcus": "department",
+  "Nordstrom": "department",
+  "Pick 'n Save": "grocery",
+  "Priceline": "travel",
+  "Raley's": "grocery",
+  "Randalls": "grocery",
+  "Safeway": "grocery",
+  "Saks Fifth Avenue": "department",
+  "Sam's Club": "wholesale",
+  "Schnucks": "grocery",
+  "Sears": "department",
+  "Shaw's": "grocery",
+  "ShopRite": "grocery",
+  "Sixt": "travel",
+  "Smart & Final": "grocery",
+  "Sprouts": "grocery",
+  "Stop & Shop": "grocery",
+  "Target": "superstore",
+  "Tom Thumb": "grocery",
+  "True Value": "homeimprovement",
+  "Uber Eats": "dining",
+  "Vons": "grocery",
+  "Vrbo": "travel",
+  "Walgreens": "drugstore",
+  "Walmart": "superstore",
+  "Whole Foods": "grocery",
+  "WinCo": "grocery"
+ },
+ "cards": [
+  {
+   "id": "citi_dc",
+   "name": "Citi Double Cash",
+   "base": 2
+  },
+  {
+   "id": "wf_active",
+   "name": "Wells Fargo Active Cash",
+   "base": 2
+  },
+  {
+   "id": "cfu",
+   "name": "Chase Freedom Unlimited",
+   "base": 1.5,
+   "cats": {
+    "dining": 3,
+    "drugstore": 3
+   }
+  },
+  {
+   "id": "cff",
+   "name": "Chase Freedom Flex",
+   "base": 1,
+   "cats": {
+    "dining": 3,
+    "drugstore": 3
+   },
+   "rotating": {
+    "rate": 5,
+    "cats": [
+     "grocery"
+    ],
+    "stores": [],
+    "note": "5% Jan–Mar 2027 at grocery stores (not Walmart or Target) and select streaming, on up to $1,500 if you activated it"
+   }
+  },
+  {
+   "id": "discover",
+   "name": "Discover it Cash Back",
+   "base": 1,
+   "rotating": {
+    "rate": 5,
+    "cats": [
+     "grocery",
+     "homeimprovement",
+     "department"
+    ],
+    "stores": [],
+    "note": "5% Jan–Mar 2027 at grocery, home improvement and department stores, on up to $1,500 if you activated it"
+   }
+  },
+  {
+   "id": "bcp",
+   "name": "Amex Blue Cash Preferred",
+   "base": 1,
+   "cats": {
+    "grocery": 6
+   },
+   "notes": {
+    "grocery": "6% at U.S. supermarkets on up to $6,000 a year"
+   }
+  },
+  {
+   "id": "bce",
+   "name": "Amex Blue Cash Everyday",
+   "base": 1,
+   "cats": {
+    "grocery": 3,
+    "retail": 3
+   },
+   "notes": {
+    "retail": "3% on U.S. online shopping, up to $6,000 a year",
+    "grocery": "3% at U.S. supermarkets, up to $6,000 a year"
+   }
+  },
+  {
+   "id": "amex_gold",
+   "name": "Amex Gold",
+   "base": 1,
+   "unit": "x",
+   "cats": {
+    "dining": 4,
+    "grocery": 4,
+    "airline": 3
+   },
+   "notes": {
+    "grocery": "4x at U.S. supermarkets, up to $25,000 a year"
+   }
+  },
+  {
+   "id": "csp",
+   "name": "Chase Sapphire Preferred",
+   "base": 1,
+   "unit": "x",
+   "cats": {
+    "dining": 3,
+    "grocery": 3,
+    "travel": 2,
+    "airline": 2
+   },
+   "notes": {
+    "grocery": "3x on online grocery orders (not Walmart, Target or warehouse clubs)"
+   }
+  },
+  {
+   "id": "savor",
+   "name": "Capital One Savor",
+   "base": 1,
+   "cats": {
+    "dining": 3,
+    "grocery": 3
+   }
+  },
+  {
+   "id": "quicksilver",
+   "name": "Capital One Quicksilver",
+   "base": 1.5
+  },
+  {
+   "id": "venture",
+   "name": "Capital One Venture",
+   "base": 2,
+   "unit": "x"
+  },
+  {
+   "id": "prime_visa",
+   "name": "Prime Visa",
+   "base": 1,
+   "cats": {
+    "dining": 2
+   },
+   "stores": {
+    "Amazon": 5,
+    "Whole Foods": 5
+   },
+   "notes": {
+    "Amazon": "5% needs a Prime membership",
+    "Whole Foods": "5% needs a Prime membership"
+   }
+  },
+  {
+   "id": "target_circle",
+   "name": "Target Circle Card",
+   "base": 0,
+   "stores": {
+    "Target": 5
+   },
+   "notes": {
+    "Target": "5% off at Target"
+   }
+  },
+  {
+   "id": "costco_visa",
+   "name": "Costco Anywhere Visa",
+   "base": 1,
+   "cats": {
+    "dining": 3,
+    "travel": 3,
+    "airline": 3
+   },
+   "stores": {
+    "Costco": 2
+   }
+  }
+ ],
+ "quarter_info": {
+  "discover": "5% back at grocery stores (not Walmart or Target), home improvement stores and department stores (up to $1,500 in purchases Jan–Mar, activation required)",
+  "chase": "5% back at grocery stores (not Walmart or Target) and on select streaming services (up to $1,500 in purchases Jan–Mar, activation required)"
+ }
+}

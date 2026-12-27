@@ -841,3 +841,193 @@ elif h.count(a) == 1:
     print("Now shows up to 6 coupon codes. OK")
 else:
     print("6 coupon codes: could not find the spot. Nothing changed.")
+
+# 1.7: savings stack (your credit cards) + starred stores with bonus-day flags
+h = open(p, encoding="utf-8").read()
+if "function renderStack(" in h:
+    print("Savings stack + starred stores already in. OK")
+else:
+    JS = r"""// ===== 1.7: savings stack, your cards, starred stores + bonus days =====
+const CARDS_URL = 'https://raw.githubusercontent.com/trustfundxx/boostback-rates/main/cards.json';
+const HISTORY_URL = 'https://raw.githubusercontent.com/trustfundxx/boostback-rates/main/history.json';
+let CARDS = null, USUAL = {};
+function lsGet(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+let MY_CARDS = lsGet('bb_cards', []);
+let FAVS = lsGet('bb_favs', []);
+function pct(v){ return (Math.round(Number(v) * 10) / 10) + '%'; }
+function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+async function loadExtras(){
+  try { CARDS = await getJSON(CARDS_URL); } catch(e){}
+  try { const hj = await getJSON(HISTORY_URL); USUAL = (hj && hj.usual) || {}; } catch(e){}
+  if(CARDS && CARDS.quarter && CARDS.quarter_info){
+    const t = todayISO();
+    if(t >= CARDS.quarter.start && t <= CARDS.quarter.end) Object.assign(CARD_INFO, CARDS.quarter_info);
+  }
+  renderFavs();
+  if(currentStore) renderResult();
+  if(document.getElementById('view-settings').classList.contains('active')) renderSettings();
+}
+function cardRate(c, store){
+  const cat = (CARDS.categories || {})[store] || 'online';
+  const retail = (CARDS.retail || []).indexOf(cat) >= 0;
+  let r = c.base || 0;
+  if(c.stores && c.stores[store] != null && c.stores[store] > r) r = c.stores[store];
+  if(c.cats){
+    const cr = c.cats[cat] != null ? c.cats[cat] : (retail ? c.cats.retail : null);
+    if(cr != null && cr > r) r = cr;
+  }
+  const q = CARDS.quarter, rot = c.rotating, t = todayISO();
+  if(rot && q && t >= q.start && t <= q.end && rot.rate > r &&
+     ((rot.cats || []).indexOf(cat) >= 0 || (rot.stores || []).indexOf(store) >= 0)) return { rate: rot.rate, note: rot.note || '' };
+  const n = c.notes || {};
+  const note = r > (c.base || 0) ? (n[store] || n[cat] || (retail ? n.retail : '') || '') : '';
+  return { rate: r, note };
+}
+function bestCard(store){
+  if(!CARDS) return null;
+  let best = null;
+  (CARDS.cards || []).forEach(c => {
+    if(MY_CARDS.indexOf(c.id) < 0) return;
+    const x = cardRate(c, store);
+    if(x.rate > 0 && (!best || x.rate > best.rate)) best = { card: c, rate: x.rate, note: x.note };
+  });
+  return best;
+}
+function bonusFor(store){
+  const u = USUAL[store];
+  if(!u || !DATA[store]) return null;
+  let best = null;
+  for(const id in DATA[store]){
+    const e = DATA[store][id] || {}, b = Number(e.base), us = Number(u[id]);
+    if(!PROGRAMS[id] || e.flat || !(b > 0) || !(us > 0) || b > 60) continue;
+    if(b >= us * 1.5 && b - us >= 1 && b >= 2 && (!best || b > best.rate)) best = { id, name: PROGRAMS[id].name, rate: b, usual: us };
+  }
+  return best;
+}
+function renderStack(winner, amount, codes){
+  const sb = document.getElementById('starBtn');
+  if(sb){ const on = FAVS.indexOf(currentStore) >= 0; sb.textContent = on ? '★' : '☆'; sb.classList.toggle('on', on); }
+  const box = document.getElementById('stackCard');
+  if(!box) return;
+  if(!winner){ box.style.display = 'none'; return; }
+  const bc = bestCard(currentStore), bon = bonusFor(currentStore);
+  let html = '<div class="coupon-label">YOUR TOTAL STACK</div>';
+  if(bon && bon.id === winner.id) html += `<p class="stack-bonus">⚡ ${esc(bon.name)} is paying more than usual here: ${pct(bon.rate)} (usually ${pct(bon.usual)}).</p>`;
+  html += `<div class="stack-line"><span>${esc(winner.name)}</span><span>${pct(winner.value)}</span></div>`;
+  if(bc){
+    const total = winner.value + bc.rate;
+    html += `<div class="stack-line"><span>+ your ${esc(bc.card.name)}</span><span>${bc.card.unit === 'x' ? bc.rate + 'x points' : pct(bc.rate)}</span></div>
+      <div class="stack-total"><span>= ${bc.card.unit === 'x' ? 'about ' : ''}${pct(total)} back</span><span>$${(total * amount / 100).toFixed(2)}</span></div>`;
+    if(bc.note) html += `<p class="stack-note">${esc(bc.note)}</p>`;
+    if(bc.card.unit === 'x') html += `<p class="stack-note">Points counted at 1¢ each.</p>`;
+  } else {
+    html += `<button class="stack-add" onclick="showView('settings')">Add your credit cards to see your full stack ›</button>`;
+  }
+  if(codes && codes.length){
+    const c = codes[0];
+    html += `<p class="stack-code">+ use code <strong>${esc(String(c.code))}</strong> at checkout${c.desc ? ' (' + esc(c.desc) + ')' : ''}</p>`;
+  }
+  box.innerHTML = html;
+  box.style.display = 'block';
+}
+function renderCardPicker(){
+  const el = document.getElementById('cardPicker');
+  if(!el) return;
+  if(!CARDS){ el.innerHTML = '<div class="account-row"><div class="info"><div class="note">Loading cards…</div></div></div>'; return; }
+  el.innerHTML = (CARDS.cards || []).map(c => `
+    <div class="account-row">
+      <div class="info"><div class="name">${esc(c.name)}</div></div>
+      <button class="switch ${MY_CARDS.indexOf(c.id) >= 0 ? 'on' : ''}" onclick="toggleMyCard('${c.id}')"></button>
+    </div>`).join('');
+}
+function toggleMyCard(id){
+  const i = MY_CARDS.indexOf(id);
+  if(i >= 0) MY_CARDS.splice(i, 1); else MY_CARDS.push(id);
+  lsSet('bb_cards', MY_CARDS);
+  renderCardPicker();
+  if(currentStore) renderResult();
+}
+function toggleFav(){
+  if(!currentStore) return;
+  const i = FAVS.indexOf(currentStore);
+  if(i >= 0) FAVS.splice(i, 1); else FAVS.push(currentStore);
+  lsSet('bb_favs', FAVS);
+  renderFavs();
+  renderResult();
+}
+function renderFavs(){
+  const box = document.getElementById('favBox');
+  if(!box) return;
+  if(searchMode !== 'stores'){ box.style.display = 'none'; return; }
+  const list = FAVS.filter(s => DATA[s]);
+  if(!list.length){
+    box.innerHTML = '<p class="fav-tip">Tip: tap ☆ next to a store\'s name to save it here. We\'ll flag the days it pays more than usual.</p>';
+    box.style.display = 'block';
+    return;
+  }
+  const bon = list.map(s => ({ s, b: bonusFor(s) })).filter(x => x.b);
+  let html = '';
+  if(bon.length) html += '<div class="fav-label">⚡ BONUS TODAY ON YOUR STORES</div>' + bon.map(x =>
+    `<button class="fav-bonus" onclick="selectStore(storeNames[${storeNames.indexOf(x.s)}])"><strong>${esc(x.s)}</strong> · ${esc(x.b.name)} ${pct(x.b.rate)} <span>(usually ${pct(x.b.usual)})</span></button>`).join('');
+  html += '<div class="fav-label">★ YOUR STORES</div><div class="fav-chips">' + list.map(s =>
+    `<button onclick="selectStore(storeNames[${storeNames.indexOf(s)}])">${esc(s)}</button>`).join('') + '</div>';
+  box.innerHTML = html;
+  box.style.display = 'block';
+}
+loadExtras();
+
+"""
+    CSS = """  .star-btn{background:none; border:none; font-size:22px; line-height:1; color:var(--gold); cursor:pointer; padding:0 2px;}
+  .stack-card{border-style:solid; border-color:var(--ink);}
+  .stack-line, .stack-total{display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:3px 0; color:var(--ink);}
+  .stack-line span:last-child, .stack-total span:last-child{font-family:var(--font-mono); white-space:nowrap;}
+  .stack-total{border-top:1px dashed var(--line); margin-top:6px; padding-top:8px; font-weight:700; font-size:16px;}
+  .stack-note, .stack-code{font-size:12px; color:#5a5648; margin:8px 0 0;}
+  .stack-bonus{font-size:13px; color:var(--ink); font-weight:600; margin:0 0 8px;}
+  .stack-add{margin-top:8px; font-size:12.5px; color:var(--gold-deep); text-decoration:underline; background:none; border:none; padding:0; cursor:pointer; font-family:var(--font-body); text-align:left;}
+  #favBox{padding:0 22px;}
+  .fav-label{font-size:10.5px; letter-spacing:1px; color:var(--gold-deep); font-weight:600; margin:12px 0 6px;}
+  .fav-bonus{display:block; width:100%; text-align:left; padding:10px 12px; margin-bottom:6px; border:1.5px solid var(--gold); background:transparent; border-radius:3px; font-size:13px; color:var(--ink); font-family:var(--font-body); cursor:pointer;}
+  .fav-bonus span{color:#8a8577;}
+  .fav-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .fav-chips button{font-family:var(--font-body); font-size:12.5px; padding:7px 12px; border-radius:999px; border:1px solid var(--gold); background:transparent; color:var(--ink); cursor:pointer;}
+  .fav-tip{font-size:11.5px; color:#8a8577; margin:4px 0 0;}
+</style>"""
+    sw = [
+      ("</style>", CSS),
+      ('<h2 id="storeName">—</h2>',
+       '<div style="display:flex; align-items:center; gap:6px;"><h2 id="storeName">—</h2><button class="star-btn" id="starBtn" onclick="toggleFav()" title="Save this store">☆</button></div>'),
+      ('<a class="join-link" id="winnerJoin" href="#" style="display:none;"></a>\n      </div>\n',
+       '<a class="join-link" id="winnerJoin" href="#" style="display:none;"></a>\n      </div>\n      <div class="coupon-card stack-card" id="stackCard" style="display:none;"></div>\n'),
+      ('<div class="chips" id="chips"></div>', '<div class="chips" id="chips"></div>\n    <div id="favBox" style="display:none;"></div>'),
+      ('<div id="receiptAccounts"></div>',
+       '<div id="receiptAccounts"></div>\n\n    <div class="group-label">YOUR CREDIT CARDS</div>\n    <div class="settings-head" style="padding-top:0;"><p>Turn on the cards you have. Each store will show your total: the best reward site plus your best card for that store.</p></div>\n    <div id="cardPicker"></div>'),
+      ("document.getElementById('receiptAccounts').innerHTML = receiptIds.map(id => accountRowHTML(id)).join('');",
+       "document.getElementById('receiptAccounts').innerHTML = receiptIds.map(id => accountRowHTML(id)).join('');\n  renderCardPicker();"),
+      ("document.getElementById('caesarsInfo').textContent = CARD_INFO.caesars;\n}",
+       "document.getElementById('caesarsInfo').textContent = CARD_INFO.caesars;\n  renderStack(winner, amount, codes);\n}"),
+      ("    FEATURED = (json.featured || []).filter(s => DATA[s]);\n    renderChips();",
+       "    FEATURED = (json.featured || []).filter(s => DATA[s]);\n    renderChips();\n    renderFavs();"),
+      ("  searchMode = m;\n", "  searchMode = m;\n  renderFavs();\n"),
+      ("// ===== RevenueCat Paywall =====", JS + "// ===== RevenueCat Paywall ====="),
+    ]
+    bad = [a[:50] for a, b in sw if h.count(a) != 1]
+    if bad:
+        print("Savings stack: could not find the spot. Nothing changed.", bad)
+    else:
+        for a, b in sw: h = h.replace(a, b, 1)
+        open(p, "w", encoding="utf-8").write(h)
+        print("Savings stack + starred stores added. OK")
+        x = home + "/ios/App/App.xcodeproj/project.pbxproj"
+        t = open(x).read()
+        t = re.sub(r"CURRENT_PROJECT_VERSION = (\d+);", lambda m: "CURRENT_PROJECT_VERSION = %d;" % (int(m.group(1)) + 1), t)
+        t = t.replace("MARKETING_VERSION = 1.6;", "MARKETING_VERSION = 1.7;")
+        open(x, "w").write(t)
+        print("iOS:", sorted(set(re.findall(r"MARKETING_VERSION = [^;]+;|CURRENT_PROJECT_VERSION = \d+;", t))))
+        g = home + "/android/app/build.gradle"
+        t = open(g).read()
+        t = re.sub(r"versionCode (\d+)", lambda m: "versionCode %d" % (int(m.group(1)) + 1), t, count=1)
+        t = t.replace('versionName "1.6"', 'versionName "1.7"')
+        open(g, "w").write(t)
+        print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))
