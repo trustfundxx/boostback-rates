@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-27T06:07:30Z",
+ "generated_at": "2026-12-27T16:09:13Z",
  "days": 60,
- "snapshots": 71,
+ "snapshots": 77,
  "usual": {
   "1-800-Flowers": {
    "rakuten": 2.0,
@@ -101,7 +101,8 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 0.5
+   "cap1": 0.5,
+   "extrabux": 0.8
   },
   "Ace Hardware": {
    "rakuten": 2.0,
@@ -240,10 +241,10 @@
    "rebatesme": 6.0,
    "pricecom": 4.0,
    "extrabux": 6.0,
-   "delta": 1.3,
-   "american": 2.25,
-   "united": 1.3,
-   "southwest": 1.3,
+   "delta": 4.55,
+   "american": 6.75,
+   "united": 3.9,
+   "southwest": 5.2,
    "alaska": 1.5,
    "cap1": 2.0,
    "topcash": 6.0
@@ -332,7 +333,8 @@
    "united": 2.6,
    "southwest": 2.6,
    "alaska": 3.0,
-   "cap1": 1.0
+   "cap1": 1.0,
+   "rakuten": 2.0
   },
   "Apple": {
    "rakuten": 2.0,
@@ -864,7 +866,8 @@
    "rebatesme": 4.5,
    "pricecom": 4.2,
    "cap1": 2.0,
-   "topcash": 4.04
+   "topcash": 4.04,
+   "extrabux": 1.5
   },
   "Carter's": {
    "rakuten": 10.0,
@@ -1024,7 +1027,7 @@
    "pricecom": 1.5,
    "extrabux": 2.0,
    "southwest": 2.6,
-   "cap1": 2.0,
+   "cap1": 1.0,
    "rakuten": 2.0
   },
   "Columbia Sportswear": {
@@ -1726,7 +1729,8 @@
    "american": 3300.0,
    "united": 2080.0,
    "southwest": 2730.0,
-   "alaska": 3300.0
+   "alaska": 3300.0,
+   "cap1": 12.0
   },
   "Grocery Outlet": {
    "cap1": 1.5
@@ -1903,7 +1907,8 @@
    "american": 3300.0,
    "united": 2080.0,
    "southwest": 2730.0,
-   "alaska": 3300.0
+   "alaska": 3300.0,
+   "cap1": 25.5
   },
   "Hertz": {
    "topcash": 3.7,
@@ -2162,7 +2167,8 @@
    "united": 1.3,
    "southwest": 2.6,
    "alaska": 3.0,
-   "cap1": 1.0
+   "cap1": 1.0,
+   "rebatesme": 4.0
   },
   "Journeys": {
    "rakuten": 3.0,
@@ -2294,7 +2300,10 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 1.0
+   "cap1": 1.0,
+   "extrabux": 1.4,
+   "goodshop": 1.1,
+   "pricecom": 1.7
   },
   "LEGO": {
    "rakuten": 2.5,
@@ -2394,7 +2403,8 @@
    "alaska": 0.75,
    "cap1": 0.5,
    "topcash": 4.04,
-   "rebatesme": 2.0
+   "rebatesme": 2.0,
+   "extrabux": 3.7
   },
   "Ledda": {
    "rakuten": 6.0,
@@ -2645,7 +2655,7 @@
   },
   "Mattress Firm": {
    "rakuten": 4.0,
-   "cap1": 3.0,
+   "cap1": 2.5,
    "befrugal": 2.5,
    "rebatesme": 1.5,
    "pricecom": 2.5,
@@ -2987,7 +2997,7 @@
   },
   "Office Depot": {
    "topcash": 2.5,
-   "gocashback": 1.0,
+   "gocashback": 4.0,
    "delta": 3.9,
    "american": 2.25,
    "united": 1.3,
@@ -3171,7 +3181,8 @@
   "Perfumania": {
    "rebatesme": 3.0,
    "pricecom": 2.0,
-   "cap1": 1.0
+   "cap1": 1.0,
+   "topcash": 4.04
   },
   "Perfume Shopping": {
    "rebatesme": 3.0,
@@ -3193,9 +3204,9 @@
    "gocashback": 3.2
   },
   "PetSmart": {
-   "rakuten": 8.0,
-   "topcash": 2.0,
-   "befrugal": 2.5,
+   "rakuten": 2.0,
+   "topcash": 4.0,
+   "befrugal": 7.0,
    "rebatesme": 2.0,
    "pricecom": 1.0,
    "delta": 1.3,
@@ -3558,7 +3569,7 @@
    "goodshop": 1.0,
    "rebatesme": 2.0,
    "pricecom": 2.0,
-   "extrabux": 2.0,
+   "extrabux": 1.5,
    "delta": 1.3,
    "american": 2.25,
    "united": 1.3,
@@ -4133,7 +4144,8 @@
    "rakuten": 3.0,
    "goodshop": 2.5,
    "pricecom": 6.0,
-   "cap1": 1.5
+   "cap1": 1.5,
+   "befrugal": 3.9
   },
   "Tillys": {
    "topcash": 5.0,
@@ -4378,7 +4390,8 @@
    "southwest": 2.6,
    "alaska": 3.0,
    "cap1": 0.5,
-   "pricecom": 2.0
+   "pricecom": 2.0,
+   "extrabux": 1.0
   },
   "Urban Outfitters": {
    "goodshop": 1.0,
@@ -4581,7 +4594,9 @@
   },
   "Woman Within": {
    "goodshop": 2.5,
-   "cap1": 2.2
+   "cap1": 2.2,
+   "befrugal": 2.5,
+   "rebatesme": 1.6
   },
   "Woodcraft": {
    "rakuten": 4.0,
