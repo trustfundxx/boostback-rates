@@ -1173,3 +1173,55 @@ function pickPlace(i){
         t = t.replace('versionName "1.7"', 'versionName "1.8"')
         open(g, "w").write(t)
         print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))
+
+# Paywall: spell out the trial terms (Google Play subscriptions policy)
+h = open(p, encoding="utf-8").read()
+if "function trialTerms(" in h:
+    print("Trial terms already clear. OK")
+else:
+    sw = [
+      ('<div class="paywall-trial">Start with a 3-day free trial</div>',
+       '<div class="paywall-trial" id="paywallTrial">Start with a 3-day free trial</div>'),
+      ('<button class="paywall-subscribe" onclick="startPurchase()">START FREE TRIAL</button>',
+       '<p class="paywall-terms" id="paywallTerms"></p>\n      <button class="paywall-subscribe" onclick="startPurchase()">START 3-DAY FREE TRIAL</button>'),
+      ("""        Free 3-day trial, then $1.99/month or $14.99/year. Cancel anytime in Settings.
+        Subscription auto-renews unless canceled 24 hours before period ends.<br><br>""",
+       """        <span id="paywallLegal">Free 3-day trial, then $1.99/month or $14.99/year. Cancel anytime in Settings.
+        Subscription auto-renews unless canceled 24 hours before period ends.</span><br><br>"""),
+      ('<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Terms of Use</a>',
+       '<a id="paywallTermsLink" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Terms of Use</a>'),
+      ("""  document.getElementById('planMonthly').classList.toggle('selected', plan === 'monthly');
+}
+""",
+       """  document.getElementById('planMonthly').classList.toggle('selected', plan === 'monthly');
+  trialTerms();
+}
+function trialTerms(){
+  const android = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android');
+  const price = selectedPlan === 'monthly' ? '$1.99 a month' : '$14.99 a year';
+  const end = new Date(Date.now() + 3 * 864e5).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const cancel = android
+    ? 'Cancel anytime in the Google Play app: tap your profile picture, then Payments & subscriptions, then Subscriptions.'
+    : 'Cancel anytime in your iPhone Settings: tap your name, then Subscriptions.';
+  document.getElementById('paywallTrial').textContent = 'Free for 3 days, then ' + price;
+  document.getElementById('paywallTerms').textContent = 'Your free trial ends on ' + end + '. After that you will be charged ' + price +
+    ' until you cancel. Cancel before ' + end + ' and you will not be charged. ' + cancel;
+  document.getElementById('paywallLegal').textContent = 'Free 3-day trial, then $1.99/month or $14.99/year, renewing automatically until canceled. ' +
+    (android ? 'Manage or cancel in Google Play > Payments & subscriptions > Subscriptions.' : 'Cancel at least 24 hours before the period ends in Settings > your name > Subscriptions.');
+  if(android){ const l = document.getElementById('paywallTermsLink'); l.href = 'https://play.google.com/about/play-terms/'; l.textContent = 'Google Play Terms'; }
+}
+"""),
+      ("""function showPaywall(){
+  document.getElementById('paywallOverlay').classList.add('active');""",
+       """function showPaywall(){
+  trialTerms();
+  document.getElementById('paywallOverlay').classList.add('active');"""),
+      ("</style>", "  .paywall-terms{font-size:12.5px; line-height:1.45; color:var(--paper); opacity:0.85; text-align:center; margin:4px 0 10px;}\n</style>"),
+    ]
+    bad = [a[:50] for a, b in sw if h.count(a) != 1]
+    if bad:
+        print("Trial terms: could not find the spot. Nothing changed.", bad)
+    else:
+        for a, b in sw: h = h.replace(a, b, 1)
+        open(p, "w", encoding="utf-8").write(h)
+        print("Trial terms spelled out on the paywall. OK")
