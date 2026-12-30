@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-30T06:57:11Z",
+ "generated_at": "2026-12-30T11:03:17Z",
  "days": 60,
- "snapshots": 77,
+ "snapshots": 78,
  "usual": {
   "1-800-Flowers": {
    "rakuten": 2.0,
@@ -125,8 +125,6 @@
    "extrabux": 2.4
   },
   "Acme Tools": {
-   "rakuten": 2.5,
-   "topcash": 1.51,
    "befrugal": 6.0,
    "gocashback": 2.4,
    "goodshop": 1.0,
@@ -138,7 +136,9 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 0.5
+   "cap1": 0.5,
+   "rakuten": 2.5,
+   "topcash": 1.51
   },
   "Adidas": {
    "rakuten": 4.0,
@@ -571,6 +571,9 @@
    "goodshop": 2.0,
    "pricecom": 2.5
   },
+  "Birdies": {
+   "rebatesme": 8.0
+  },
   "Birkenstock": {
    "rakuten": 2.0,
    "cap1": 0.5
@@ -623,19 +626,19 @@
   },
   "Bluemercury": {
    "rakuten": 2.0,
-   "topcash": 3.03,
    "befrugal": 8.0,
    "gocashback": 2.4,
    "goodshop": 1.5,
    "rebatesme": 3.0,
    "pricecom": 1.5,
-   "extrabux": 3.0,
    "delta": 1.3,
    "american": 2.25,
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 3.0
+   "cap1": 3.0,
+   "topcash": 3.03,
+   "extrabux": 3.0
   },
   "Boden": {
    "rakuten": 2.0,
@@ -896,14 +899,14 @@
    "cap1": 2.0
   },
   "Cato": {
-   "topcash": 4.0,
+   "rakuten": 2.0,
    "befrugal": 2.0,
+   "cap1": 0.5,
+   "topcash": 4.0,
    "gocashback": 3.0,
    "rebatesme": 2.0,
    "pricecom": 1.5,
    "united": 1.3,
-   "cap1": 0.5,
-   "rakuten": 2.0,
    "goodshop": 1.5
   },
   "Cavender's": {
@@ -1001,7 +1004,8 @@
    "cap1": 5.0
   },
   "Coach": {
-   "rakuten": 2.0
+   "rakuten": 2.0,
+   "cap1": 6.0
   },
   "Coldwater Creek": {
    "cap1": 0.5
@@ -1221,7 +1225,7 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 1.0,
+   "cap1": 0.75,
    "topcash": 4.0
   },
   "Dr. Scholl's Shoes": {
@@ -1253,9 +1257,9 @@
   },
   "Draper's & Damon's": {
    "befrugal": 8.0,
+   "gocashback": 2.0,
    "goodshop": 0.5,
    "topcash": 2.0,
-   "gocashback": 2.0,
    "rebatesme": 1.0,
    "extrabux": 3.0,
    "southwest": 2.6,
@@ -1420,11 +1424,11 @@
    "cap1": 5.0
   },
   "Factor": {
-   "delta": 1560.0,
-   "american": 2250.0,
-   "united": 1300.0,
-   "southwest": 1820.0,
-   "alaska": 2100.0
+   "delta": 1950.0,
+   "american": 2775.0,
+   "united": 1690.0,
+   "southwest": 2275.0,
+   "alaska": 2700.0
   },
   "Faherty": {
    "cap1": 0.5
@@ -1568,7 +1572,6 @@
   },
   "GNC": {
    "rakuten": 2.0,
-   "topcash": 6.0,
    "befrugal": 6.0,
    "gocashback": 0.8,
    "goodshop": 0.5,
@@ -1579,7 +1582,8 @@
    "united": 2.6,
    "southwest": 2.6,
    "alaska": 3.0,
-   "cap1": 3.0
+   "cap1": 3.0,
+   "topcash": 6.0
   },
   "GameStop": {
    "befrugal": 6.0,
@@ -1773,13 +1777,13 @@
    "cap1": 0.5
   },
   "Gymboree": {
-   "gocashback": 3.0,
-   "goodshop": 0.5,
-   "pricecom": 1.0,
    "rakuten": 2.0,
    "topcash": 4.04,
    "befrugal": 7.0,
+   "gocashback": 3.0,
+   "goodshop": 0.5,
    "rebatesme": 5.0,
+   "pricecom": 1.0,
    "delta": 1.3,
    "american": 1.5,
    "united": 1.3,
@@ -2135,6 +2139,13 @@
    "cap1": 3.0
   },
   "Jo Malone London": {
+   "rakuten": 2.0,
+   "goodshop": 3.0,
+   "delta": 3.9,
+   "american": 5.25,
+   "united": 3.9,
+   "southwest": 3.9,
+   "alaska": 6.0,
    "cap1": 2.0
   },
   "Johnnie-O": {
@@ -2439,7 +2450,6 @@
   },
   "Levi's": {
    "rakuten": 2.0,
-   "topcash": 2.0,
    "befrugal": 7.0,
    "gocashback": 2.0,
    "goodshop": 2.0,
@@ -2451,7 +2461,8 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 2.0
+   "cap1": 2.0,
+   "topcash": 2.0
   },
   "LifeStride": {
    "rakuten": 2.0,
@@ -2661,6 +2672,15 @@
    "southwest": 2.6
   },
   "Maurices": {
+   "rakuten": 2.0,
+   "befrugal": 7.0,
+   "goodshop": 2.5,
+   "rebatesme": 4.0,
+   "delta": 1.3,
+   "american": 1.5,
+   "united": 1.3,
+   "southwest": 1.3,
+   "alaska": 1.5,
    "cap1": 0.5
   },
   "MeUndies": {
@@ -3491,7 +3511,6 @@
    "rakuten": 2.0,
    "befrugal": 8.0,
    "rebatesme": 3.0,
-   "pricecom": 1.5,
    "extrabux": 3.0,
    "delta": 1.3,
    "american": 1.5,
@@ -3499,6 +3518,7 @@
    "southwest": 1.3,
    "alaska": 1.5,
    "cap1": 2.0,
+   "pricecom": 1.5,
    "topcash": 4.0,
    "gocashback": 1.0
   },
@@ -4183,15 +4203,15 @@
   },
   "Todd Snyder": {
    "rakuten": 2.5,
+   "topcash": 2.02,
    "goodshop": 0.5,
+   "pricecom": 4.0,
    "delta": 3.25,
    "american": 4.5,
    "united": 2.6,
    "southwest": 3.9,
    "alaska": 4.5,
    "cap1": 1.0,
-   "topcash": 2.02,
-   "pricecom": 4.0,
    "rebatesme": 2.0,
    "extrabux": 2.0,
    "gocashback": 4.0
@@ -4294,8 +4314,8 @@
   },
   "Tuft & Needle": {
    "rakuten": 5.0,
+   "topcash": 8.08,
    "befrugal": 10.0,
-   "gocashback": 3.0,
    "rebatesme": 2.0,
    "pricecom": 2.5,
    "delta": 2.6,
@@ -4304,7 +4324,7 @@
    "southwest": 2.6,
    "alaska": 3.0,
    "cap1": 6.0,
-   "topcash": 8.08,
+   "gocashback": 3.0,
    "extrabux": 4.0
   },
   "UGG": {
@@ -4436,8 +4456,8 @@
   "Victoria's Secret": {
    "rakuten": 2.0,
    "rebatesme": 1.0,
-   "pricecom": 6.5,
    "cap1": 1.0,
+   "pricecom": 6.5,
    "gocashback": 3.0,
    "extrabux": 4.0,
    "delta": 1.3
@@ -4628,18 +4648,18 @@
   },
   "Zappos": {
    "rakuten": 2.0,
-   "topcash": 4.0,
    "befrugal": 9.0,
    "gocashback": 1.6,
    "rebatesme": 3.0,
    "pricecom": 2.0,
-   "extrabux": 2.0,
    "delta": 3.25,
    "american": 4.5,
    "united": 2.6,
    "southwest": 3.9,
    "alaska": 4.5,
    "cap1": 1.5,
+   "topcash": 4.0,
+   "extrabux": 2.0,
    "goodshop": 5.0
   },
   "Zara": {
