@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-02T10:56:02Z",
+ "generated_at": "2027-01-02T15:05:14Z",
  "days": 60,
- "snapshots": 78,
+ "snapshots": 79,
  "usual": {
   "1-800-Flowers": {
    "rakuten": 2.0,
@@ -1795,13 +1795,13 @@
   },
   "H&M": {
    "rakuten": 2.0,
-   "topcash": 2.0,
    "delta": 1.3,
    "american": 1.5,
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 0.5
+   "cap1": 0.5,
+   "topcash": 2.0
   },
   "HEYDUDE": {
    "cap1": 2.0
@@ -1822,7 +1822,6 @@
   },
   "HP": {
    "rakuten": 3.0,
-   "topcash": 2.0,
    "befrugal": 8.0,
    "goodshop": 2.0,
    "rebatesme": 3.0,
@@ -1833,7 +1832,8 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 0.5
+   "cap1": 0.5,
+   "topcash": 2.0
   },
   "HSN": {
    "rakuten": 2.0,
@@ -1860,6 +1860,7 @@
    "goodshop": 2.0,
    "rebatesme": 4.0,
    "pricecom": 2.0,
+   "extrabux": 4.0,
    "delta": 1.3,
    "american": 2.25,
    "united": 1.3,
@@ -1899,7 +1900,7 @@
    "pricecom": 2.0,
    "delta": 3.9,
    "american": 5.25,
-   "united": 3.9,
+   "united": 3.25,
    "southwest": 3.9,
    "alaska": 6.0,
    "cap1": 1.5,
@@ -2264,7 +2265,6 @@
   },
   "KitchenAid": {
    "rakuten": 3.0,
-   "topcash": 5.05,
    "befrugal": 7.0,
    "gocashback": 4.0,
    "goodshop": 2.5,
@@ -2274,7 +2274,8 @@
    "united": 1.3,
    "southwest": 2.6,
    "alaska": 3.0,
-   "cap1": 2.5
+   "cap1": 2.5,
+   "topcash": 5.05
   },
   "Kohl's": {
    "rakuten": 2.0,
@@ -2375,7 +2376,6 @@
   },
   "Lands' End": {
    "rakuten": 2.0,
-   "topcash": 4.04,
    "befrugal": 9.0,
    "gocashback": 4.0,
    "goodshop": 2.0,
@@ -2387,7 +2387,8 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 1.0
+   "cap1": 1.0,
+   "topcash": 4.04
   },
   "Lane Bryant": {
    "rakuten": 2.0,
@@ -2727,6 +2728,7 @@
   },
   "Michael Kors": {
    "rakuten": 2.0,
+   "topcash": 6.0,
    "befrugal": 9.0,
    "gocashback": 1.6,
    "goodshop": 1.0,
@@ -2734,7 +2736,6 @@
    "pricecom": 1.0,
    "extrabux": 6.0,
    "cap1": 2.0,
-   "topcash": 6.0,
    "delta": 1.3,
    "american": 2.25,
    "united": 1.3,
@@ -2841,11 +2842,11 @@
    "southwest": 2.6
   },
   "National Car Rental": {
-   "topcash": 2.02,
    "gocashback": 1.0,
    "rebatesme": 1.0,
    "pricecom": 1.0,
    "cap1": 0.5,
+   "topcash": 2.02,
    "extrabux": 1.5
   },
   "Natural Grocers": {
@@ -3085,6 +3086,11 @@
    "befrugal": 6.0,
    "goodshop": 2.5,
    "rebatesme": 1.0,
+   "delta": 1.3,
+   "american": 1.5,
+   "united": 1.3,
+   "southwest": 1.3,
+   "alaska": 1.5,
    "cap1": 2.0
   },
   "OshKosh B'gosh": {
@@ -3099,7 +3105,6 @@
   },
   "Overstock": {
    "rakuten": 2.0,
-   "topcash": 1.01,
    "befrugal": 8.0,
    "rebatesme": 1.0,
    "pricecom": 1.0,
@@ -3109,6 +3114,7 @@
    "southwest": 1.3,
    "alaska": 1.5,
    "cap1": 1.0,
+   "topcash": 1.01,
    "extrabux": 2.0
   },
   "PGA TOUR Superstore": {
@@ -3137,13 +3143,13 @@
   },
   "Pandora": {
    "rakuten": 2.0,
+   "gocashback": 4.8,
+   "cap1": 1.0,
    "delta": 2.6,
    "american": 3.0,
    "united": 2.6,
    "southwest": 2.6,
-   "alaska": 3.0,
-   "cap1": 1.0,
-   "gocashback": 4.8
+   "alaska": 3.0
   },
   "Parachute": {
    "rakuten": 2.0,
@@ -3643,7 +3649,7 @@
   },
   "SeatGeek": {
    "topcash": 1.01,
-   "befrugal": 4.0,
+   "befrugal": 6.0,
    "goodshop": 0.5,
    "rebatesme": 1.0,
    "pricecom": 0.6
@@ -4064,7 +4070,6 @@
   },
   "Tempur-Pedic": {
    "rakuten": 3.0,
-   "topcash": 3.0,
    "befrugal": 3.0,
    "goodshop": 3.0,
    "rebatesme": 3.0,
@@ -4075,6 +4080,7 @@
    "southwest": 2.6,
    "alaska": 3.0,
    "cap1": 0.5,
+   "topcash": 3.0,
    "gocashback": 2.0
   },
   "Temu": {
@@ -4120,8 +4126,8 @@
    "rakuten": 2.0,
    "gocashback": 0.5,
    "goodshop": 1.0,
-   "cap1": 3.0,
-   "pricecom": 4.0
+   "pricecom": 4.0,
+   "cap1": 3.0
   },
   "The RealReal": {
    "cap1": 1.0
@@ -4171,15 +4177,15 @@
   "Timberland": {
    "rakuten": 2.0,
    "befrugal": 6.0,
+   "gocashback": 3.0,
    "rebatesme": 0.7,
+   "pricecom": 1.5,
    "delta": 1.95,
    "american": 3.0,
    "united": 1.3,
    "southwest": 2.6,
    "alaska": 3.0,
-   "cap1": 2.0,
-   "gocashback": 3.0,
-   "pricecom": 1.5
+   "cap1": 2.0
   },
   "Tire Rack": {
    "rakuten": 3.0,
@@ -4416,7 +4422,9 @@
   },
   "Vans": {
    "rakuten": 2.0,
+   "topcash": 6.0,
    "befrugal": 7.0,
+   "gocashback": 2.0,
    "goodshop": 2.0,
    "pricecom": 1.5,
    "delta": 1.3,
@@ -4424,9 +4432,7 @@
    "united": 1.3,
    "southwest": 1.3,
    "alaska": 1.5,
-   "cap1": 0.5,
-   "gocashback": 2.0,
-   "topcash": 6.0
+   "cap1": 0.5
   },
   "Vera Bradley": {
    "rakuten": 2.0,
@@ -4539,13 +4545,13 @@
    "topcash": 4.04
   },
   "Walmart": {
+   "topcash": 8.0,
    "befrugal": 18.0,
    "goodshop": 2.0,
+   "pricecom": 12.0,
    "cap1": 1.0,
    "ibotta": 0.2,
-   "fetch": 0.25,
-   "topcash": 8.0,
-   "pricecom": 12.0
+   "fetch": 0.25
   },
   "Warby Parker": {
    "rakuten": 2.0,
