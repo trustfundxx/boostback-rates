@@ -1428,3 +1428,37 @@ function placeIcon(pl){ return pl.store ? logoHTML(pl.store, 34) : `<span class=
         t = re.sub(r"versionCode (\d+)", lambda m: "versionCode %d" % (int(m.group(1)) + 1), t, count=1)
         open(g, "w").write(t)
         print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))
+
+# Trial length: 1 month (must match the free trial offers in App Store Connect and Google Play)
+h = open(p, encoding="utf-8").read()
+if "1-MONTH FREE TRIAL" in h:
+    print("1-month trial wording already in. OK")
+else:
+    sw = [
+      ('Start with a 3-day free trial', 'Start with a 1-month free trial'),
+      ('START 3-DAY FREE TRIAL', 'START 1-MONTH FREE TRIAL'),
+      ("const end = new Date(Date.now() + 3 * 864e5).toLocaleDateString(",
+       "const end = (d => { d.setMonth(d.getMonth() + 1); return d; })(new Date()).toLocaleDateString("),
+      ("'Free for 3 days, then ' + price", "'Free for 1 month, then ' + price"),
+      ("'Free 3-day trial, then $1.99/month or $14.99/year, renewing automatically until canceled. '",
+       "'Free 1-month trial, then $1.99/month or $14.99/year, renewing automatically until canceled. '"),
+      ("Free 3-day trial, then $1.99/month or $14.99/year. Cancel anytime in Settings.",
+       "Free 1-month trial, then $1.99/month or $14.99/year. Cancel anytime in Settings."),
+    ]
+    bad = [a[:50] for a, b in sw if h.count(a) != 1]
+    if bad:
+        print("1-month trial: could not find the spot. Nothing changed.", bad)
+    else:
+        for a, b in sw: h = h.replace(a, b, 1)
+        open(p, "w", encoding="utf-8").write(h)
+        print("1-month trial wording added. OK")
+        x = home + "/ios/App/App.xcodeproj/project.pbxproj"
+        t = open(x).read()
+        t = re.sub(r"CURRENT_PROJECT_VERSION = (\d+);", lambda m: "CURRENT_PROJECT_VERSION = %d;" % (int(m.group(1)) + 1), t)
+        open(x, "w").write(t)
+        print("iOS:", sorted(set(re.findall(r"MARKETING_VERSION = [^;]+;|CURRENT_PROJECT_VERSION = \d+;", t))))
+        g = home + "/android/app/build.gradle"
+        t = open(g).read()
+        t = re.sub(r"versionCode (\d+)", lambda m: "versionCode %d" % (int(m.group(1)) + 1), t, count=1)
+        open(g, "w").write(t)
+        print("Android:", re.findall(r'versionCode \d+|versionName "[^"]+"', t))
