@@ -1321,3 +1321,100 @@ function renderChips(){"""
         for a, b in sw: h = h.replace(a, b, 1)
         open(p, "w", encoding="utf-8").write(h)
         print("Modern look added. OK")
+
+# 1.8: more eye-catching home (hot deals strip + store tiles with logos and rates) and icon tiles on the Cards tab
+h = open(p, encoding="utf-8").read()
+if "function renderHot(" in h:
+    print("Store tiles + hot deals already in. OK")
+else:
+    JS = r"""// ===== 1.8: hot deals + store tiles =====
+function logoHTML(s, size){
+  const LG_COLORS = ['#E4572E','#2E86AB','#17905A','#A23B72','#F18F01','#6C4AB6','#C2185B','#00897B','#5D6D7E','#D4A017'];
+  let n = 0; for(const ch of String(s)) n = (n * 31 + ch.charCodeAt(0)) % 997;
+  const u = logoURL(s);
+  return `<span class="lg" style="width:${size}px;height:${size}px;background:${LG_COLORS[n % LG_COLORS.length]};font-size:${Math.round(size * 0.45)}px;">${esc(String(s).charAt(0).toUpperCase())}${u ? `<img src="${u}" alt="" onerror="this.remove()">` : ''}</span>`;
+}
+function bestRateOf(s){
+  let best = 0;
+  for(const id in (DATA[s] || {})){
+    const e = DATA[s][id] || {}, b = Number(e.base);
+    if(PROGRAMS[id] && !e.flat && b > best && b <= 60) best = b;
+  }
+  return best;
+}
+function renderHot(){
+  let list = storeNames.map(s => ({ s, b: bonusFor(s) })).filter(x => x.b).sort((a, b) => (b.b.rate - b.b.usual) - (a.b.rate - a.b.usual)).slice(0, 10);
+  if(list.length < 4){
+    const have = new Set(list.map(x => x.s));
+    storeNames.map(s => ({ s, r: bestRateOf(s) })).filter(x => x.r > 0 && !have.has(x.s)).sort((a, b) => b.r - a.r).slice(0, 8 - list.length)
+      .forEach(x => list.push({ s: x.s, b: null, r: x.r }));
+  }
+  if(!list.length) return '';
+  return '<div class="hot-title">🔥 Hot right now</div><div class="hot-row">' + list.map((x, i) => `
+    <button class="hot-card g${i % 4}" onclick="selectStore(storeNames[${storeNames.indexOf(x.s)}])">
+      ${logoHTML(x.s, 38)}
+      <div class="hot-store">${esc(x.s)}</div>
+      <div class="hot-rate">${pct(x.b ? x.b.rate : x.r)}<small> back</small></div>
+      <div class="hot-was">${x.b ? 'usually ' + pct(x.b.usual) + ' · ' + esc(x.b.name) : 'top rate today'}</div>
+    </button>`).join('') + '</div>';
+}
+function renderChips(){
+  const list = FEATURED.length ? FEATURED : storeNames.slice(0, 12);
+  const el = document.getElementById('chips');
+  el.classList.add('home-tiles');
+  let hot = ''; try { hot = renderHot(); } catch(e){}
+  el.innerHTML = hot + '<div class="hot-title">Popular stores</div><div class="tile-grid">' + list.map(s => {
+    const r = bestRateOf(s);
+    return `<button class="tile" onclick="selectStore(storeNames[${storeNames.indexOf(s)}])">${logoHTML(s, 44)}<div class="tile-name">${esc(s)}</div>${r ? `<div class="tile-rate">up to ${pct(r)}</div>` : ''}</button>`;
+  }).join('') + '</div>';
+}
+var PLACE_ICON = { dining:'🍔', grocery:'🛒', gas:'⛽', drugstore:'💊', streaming:'📺', entertainment:'🎟️', airline:'✈️', travel:'🏨', transit:'🚕', homeimprovement:'🔨', department:'🛍️', utilities:'💡', online:'💻', other:'💳' };
+function placeIcon(pl){ return pl.store ? logoHTML(pl.store, 34) : `<span class="pl-ic">${PLACE_ICON[pl.id] || '💳'}</span>`; }
+
+"""
+    CSS = r"""  .home-tiles{display:block; padding:6px 0 4px !important;}
+  .home-tiles button.hot-card{color:#fff !important; display:block !important; border-radius:20px !important; padding:14px !important;}
+  .home-tiles button.tile{display:flex !important; flex-direction:column; border-radius:18px !important; padding:14px 6px 12px !important;}
+  .hot-title{font-weight:800; font-size:17px; letter-spacing:-0.3px; margin:14px 22px 10px; color:var(--ink);}
+  .hot-row{display:flex; gap:12px; overflow-x:auto; padding:2px 22px 10px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;}
+  .hot-row::-webkit-scrollbar{display:none;}
+  .hot-card{flex:0 0 150px; scroll-snap-align:start; border:none; border-radius:20px; padding:14px; text-align:left; color:#fff; cursor:pointer;
+    box-shadow:0 8px 20px rgba(15,31,22,0.18); font-family:var(--font-body);}
+  .hot-card.g0{background:linear-gradient(145deg,#FF7A45,#E4572E);}
+  .hot-card.g1{background:linear-gradient(145deg,#1FB57A,#0E7A4C);}
+  .hot-card.g2{background:linear-gradient(145deg,#7B5CFF,#4A2FBF);}
+  .hot-card.g3{background:linear-gradient(145deg,#F5B83D,#D98E04);}
+  .hot-card .lg{border:2px solid rgba(255,255,255,0.9);}
+  .hot-store{font-weight:700; font-size:14px; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .hot-rate{font-weight:800; font-size:30px; letter-spacing:-1px; line-height:1.1; margin-top:2px;}
+  .hot-rate small{font-size:13px; font-weight:600; letter-spacing:0;}
+  .hot-was{font-size:11px; opacity:0.9; margin-top:2px; line-height:1.3;}
+  .tile-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:0 22px 8px;}
+  .tile{background:var(--card); border:none; border-radius:18px; box-shadow:var(--shadow); padding:14px 6px 12px; display:flex; flex-direction:column;
+    align-items:center; gap:7px; cursor:pointer; font-family:var(--font-body);}
+  .tile-name{font-size:12.5px; font-weight:600; color:var(--ink); text-align:center; line-height:1.2;}
+  .tile-rate{font-size:11.5px; font-weight:700; color:#fff; background:var(--sage); border-radius:999px; padding:3px 8px;}
+  .lg{position:relative; display:inline-flex; align-items:center; justify-content:center; border-radius:30%; color:#fff; font-weight:800; overflow:hidden; flex-shrink:0;}
+  .lg img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; padding:12%;}
+  .place-grid{display:grid !important; grid-template-columns:repeat(3,1fr); gap:10px !important;}
+  .place-grid button{flex-direction:column; justify-content:center; border-radius:18px !important; padding:14px 6px !important; gap:8px !important;
+    font-size:12px !important; font-weight:600 !important; text-align:center; line-height:1.2;}
+  .pl-ic{width:38px; height:38px; border-radius:12px; background:var(--paper-dim); display:inline-flex; align-items:center; justify-content:center; font-size:20px;}
+  .place-grid button.on .pl-ic{background:rgba(255,255,255,0.15);}
+  header{background:radial-gradient(120% 140% at 100% 0%, rgba(224,167,43,0.35) 0%, rgba(224,167,43,0) 45%), linear-gradient(150deg,#0F1F16 0%,#1C3B29 100%) !important;}
+</style>"""
+    sw = [
+      ("</style>", CSS),
+      ("""places.map((pl, i) => `<button class="${PLACE === i ? 'on' : ''}" onclick="pickPlace(${i})">${esc(pl.name)}</button>`)""",
+       """places.map((pl, i) => `<button class="${PLACE === i ? 'on' : ''}" onclick="pickPlace(${i})">${placeIcon(pl)}${esc(pl.name)}</button>`)"""),
+      ("  renderFavs();\n  if(searchMode === 'cards') renderCardsMode();",
+       "  renderChips();\n  renderFavs();\n  if(searchMode === 'cards') renderCardsMode();"),
+      ("// ===== RevenueCat Paywall =====", JS + "// ===== RevenueCat Paywall ====="),
+    ]
+    bad = [a[:50] for a, b in sw if h.count(a) != 1]
+    if bad:
+        print("Store tiles: could not find the spot. Nothing changed.", bad)
+    else:
+        for a, b in sw: h = h.replace(a, b, 1)
+        open(p, "w", encoding="utf-8").write(h)
+        print("Store tiles + hot deals added. OK")
