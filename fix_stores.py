@@ -1225,3 +1225,99 @@ function trialTerms(){
         for a, b in sw: h = h.replace(a, b, 1)
         open(p, "w", encoding="utf-8").write(h)
         print("Trial terms spelled out on the paywall. OK")
+
+# 1.8: modern look (new styles layered on top; no logic changes) + store logos
+h = open(p, encoding="utf-8").read()
+if "/* ===== modern look ===== */" in h:
+    print("Modern look already in. OK")
+else:
+    CSS = r"""  /* ===== modern look ===== */
+  :root{
+    --paper:#F4F6F3; --paper-dim:#E8ECE6; --card:#FFFFFF;
+    --sage:#17905A; --line:rgba(15,31,22,0.09);
+    --font-display:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-mono:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif;
+    --shadow:0 1px 2px rgba(15,31,22,0.05), 0 6px 18px rgba(15,31,22,0.07);
+  }
+  body{-webkit-font-smoothing:antialiased;}
+  header{background:linear-gradient(150deg,#0F1F16 0%,#1C3B29 100%); border-bottom:none;
+    border-radius:0 0 26px 26px; padding-bottom:22px;}
+  header .wordmark{font-weight:800; font-size:27px; letter-spacing:-0.5px; color:#fff;}
+  #cardInfoCard{border:none !important;}
+  .coupon-label + .act-row{border-top:none; padding-top:0;}
+  header p{color:#B9CBB9;}
+  .search-wrap{padding-top:16px;}
+  .mode-toggle{background:var(--paper-dim); padding:4px; border-radius:14px; gap:4px; margin-bottom:12px;}
+  .mode-toggle button{border:none; border-radius:11px; font-weight:600; color:#55645A; padding:9px 0;}
+  .mode-toggle button.on{background:var(--card); color:var(--ink); box-shadow:0 1px 4px rgba(15,31,22,0.12);}
+  .search-box{background:var(--card); border:none; border-radius:16px; box-shadow:var(--shadow); padding:4px;}
+  .search-box input{padding:12px 12px;}
+  .search-box .go{border-left:none; border-radius:12px; font-weight:700; letter-spacing:0.3px; padding:12px 18px;}
+  .suggestions{border:none; border-radius:14px; box-shadow:var(--shadow); margin-top:6px; overflow:hidden; background:var(--card);}
+  .flight-form input{border:none; background:var(--card); border-radius:12px; box-shadow:var(--shadow);}
+  .flight-form button{border-radius:14px; font-weight:700;}
+  .chips button, .fav-chips button, .place-grid button{background:var(--card); border:none; box-shadow:0 1px 3px rgba(15,31,22,0.10);
+    font-weight:500; padding:8px 13px; display:inline-flex; align-items:center; gap:7px;}
+  .place-grid button.on{background:var(--ink); color:#fff;}
+  .chip-logo{width:18px; height:18px; border-radius:5px; object-fit:contain; background:#fff;}
+  .store-strip{align-items:center;}
+  .store-strip h2{font-weight:800; font-size:24px; letter-spacing:-0.4px;}
+  .store-logo{width:38px; height:38px; border-radius:11px; object-fit:contain; background:#fff; box-shadow:var(--shadow); padding:4px;}
+  .winner-card{background:linear-gradient(150deg,#0F1F16 0%,#1F4430 100%); border-radius:22px; padding:22px 20px 20px; box-shadow:0 10px 28px rgba(15,31,22,0.25);}
+  .winner-card::before{position:static; display:inline-block; border-radius:999px; padding:4px 11px; font-weight:700; font-size:10.5px;}
+  .winner-name{font-weight:800; font-size:26px; letter-spacing:-0.4px; margin-top:12px;}
+  .winner-figures{border-top:1px solid rgba(255,255,255,0.12);}
+  .winner-figures .big{font-weight:800; font-size:40px; letter-spacing:-1px; font-variant-numeric:tabular-nums;}
+  .go-btn{border-radius:14px; font-weight:700; padding:14px; box-shadow:0 4px 12px rgba(224,167,43,0.35);}
+  .rest-label, .group-label{font-weight:700; font-size:12px; letter-spacing:0.6px; color:#6B786F;}
+  .alt-list{background:var(--card); border-radius:18px; border-top:none; box-shadow:var(--shadow); padding:2px 16px;}
+  .alt-row:last-child{border-bottom:none;}
+  .alt-row .name{font-weight:600;}
+  .alt-row .value{font-weight:700; font-size:16px; font-variant-numeric:tabular-nums;}
+  .coupon-card{background:var(--card); border:none; border-radius:18px; box-shadow:var(--shadow);}
+  .stack-card{border:none; border-left:4px solid var(--sage);}
+  .partner-card{border:none; border-top:4px solid var(--gold);}
+  .coupon-code{font-weight:700; background:var(--paper); border:1.5px dashed var(--gold-deep); border-radius:8px; padding:4px 10px; display:inline-block;}
+  .coupon-copy{border-radius:10px; font-weight:600; padding:9px 14px;}
+  .stack-line span:last-child, .stack-total span:last-child{font-family:var(--font-body); font-variant-numeric:tabular-nums; font-weight:700;}
+  .empty-state{background:var(--card); border:none; border-radius:18px; box-shadow:var(--shadow);}
+  .empty-state p{border-top:1px solid var(--line);}
+  .fav-bonus{background:var(--card); border:none; border-left:4px solid var(--gold); border-radius:14px; box-shadow:var(--shadow);}
+  .disclaimer{border-top:none;}
+  .settings-head h2{font-weight:800; font-size:26px; letter-spacing:-0.4px;}
+  .account-row{background:var(--card); margin:0 22px; padding:14px 16px; border-bottom:1px solid var(--line);}
+  .account-row .info .name{font-weight:600;}
+  .switch{width:48px; height:28px;}
+  .switch::after{width:24px; height:24px; top:2px; left:2px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.25);}
+  .switch.on::after{left:22px;}
+  nav{background:rgba(255,255,255,0.88); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border-top:1px solid var(--line);}
+  nav button{color:#7C877F; font-weight:600;}
+  nav button.active{color:var(--ink);}
+  nav button .icon{font-size:20px;}
+  .paywall-overlay{background:linear-gradient(160deg,#0F1F16 0%,#1F4430 100%);}
+  .paywall-title{font-family:var(--font-body); font-weight:800; letter-spacing:-0.6px;}
+  .paywall-plan{border-radius:16px;}
+  .paywall-subscribe{border-radius:16px; font-weight:800;}
+</style>"""
+    JSL = r"""function logoURL(s){ const d = DOMAINS[s]; return d ? 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(d) : ''; }
+function logoImg(s){ const u = logoURL(s); return u ? `<img class="chip-logo" src="${u}" alt="" onerror="this.remove()">` : ''; }
+function renderChips(){"""
+    sw = [
+      ("</style>", CSS),
+      ("function renderChips(){", JSL),
+      ("""    `<button onclick="selectStore(storeNames[${storeNames.indexOf(s)}])">${s}</button>`).join('');""",
+       """    `<button onclick="selectStore(storeNames[${storeNames.indexOf(s)}])">${logoImg(s)}${s}</button>`).join('');"""),
+      ('<div style="display:flex; align-items:center; gap:6px;"><h2 id="storeName">—</h2>',
+       '<div style="display:flex; align-items:center; gap:10px;"><img class="store-logo" id="storeLogo" alt="" style="display:none;" onerror="this.style.display=\'none\'"><h2 id="storeName">—</h2>'),
+      ("  document.getElementById('storeName').textContent = currentStore;",
+       "  document.getElementById('storeName').textContent = currentStore;\n  { const lg = document.getElementById('storeLogo'), u = logoURL(currentStore); if(lg){ if(u){ lg.src = u; lg.style.display = ''; } else lg.style.display = 'none'; } }"),
+      ("    `<button onclick=\"selectStore(storeNames[${storeNames.indexOf(s)}])\">${esc(s)}</button>`).join('') + '</div>';",
+       "    `<button onclick=\"selectStore(storeNames[${storeNames.indexOf(s)}])\">${logoImg(s)}${esc(s)}</button>`).join('') + '</div>';"),
+    ]
+    bad = [a[:50] for a, b in sw if h.count(a) != 1]
+    if bad:
+        print("Modern look: could not find the spot. Nothing changed.", bad)
+    else:
+        for a, b in sw: h = h.replace(a, b, 1)
+        open(p, "w", encoding="utf-8").write(h)
+        print("Modern look added. OK")
